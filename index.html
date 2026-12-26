@@ -1,116 +1,230 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>TangMeme — 个人主页</title>
-  <meta name="description" content="TangMeme 的个人主页——一个爱折腾的设计师与开发者，把奇奇怪怪的想法做成好玩的网页。">
-  <meta name="theme-color" content="#faf5ec">
-  <meta property="og:title" content="TangMeme — 个人主页">
-  <meta property="og:description" content="一个爱折腾的设计师与开发者。把奇奇怪怪的想法，做成好玩的网页。">
+  <title>TangMeme · 光学工程师</title>
+  <meta name="description" content="TangMeme，光学工程师、追光的人。光学工程博士，主要从事光学系统设计和装调工作。">
+  <meta name="author" content="TangMeme">
+  <meta name="theme-color" content="#040715">
+  <meta property="og:title" content="TangMeme · 光学工程师">
+  <meta property="og:description" content="光学工程师，追光的人。把光路从图纸搬进现实。">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23191711'/%3E%3Ctext x='30' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='25' fill='%23faf5ec'%3ETM%3C/text%3E%3Ccircle cx='51' cy='52' r='7' fill='%23ff5b35'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2363e6ff'/%3E%3Cstop offset='.5' stop-color='%23b18cff'/%3E%3Cstop offset='1' stop-color='%23ffd77a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23060a1d'/%3E%3Cpath d='M32 11 55 49H9Z' fill='url(%23g)' fill-opacity='.85' stroke='%23ffffff' stroke-opacity='.75' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M32 11v38M22 38h20' stroke='%23ffffff' stroke-opacity='.6' stroke-width='1.6'/%3E%3Ccircle cx='50' cy='52' r='6' fill='%23ffd77a'/%3E%3C/svg%3E">
 
   <!--
-    TangMeme · 个人主页（起始版本）
-    常用修改位置：
-    1. 主题色 / 字体         → 搜索 “设计变量”
-    2. 首页标题与自我介绍   → 搜索 “首页 / HERO”
-    3. 关于我与标签         → 搜索 “01 / ABOUT”
-    4. 项目卡片             → 搜索 “02 / WORKS”
-    5. 邮箱与社交链接       → 搜索 “03 / CONTACT”
-    6. 所有占位内容都带 data-placeholder，点击会有提示
+    TangMeme · 光学工程师个人主页
+    快速修改：
+    1. 配色 / 光效 / 玻璃质感 → 搜索 “设计变量”
+    2. 首页、关于、项目、联系方式 → 搜索 “HERO / ABOUT / WORKS / CONTACT”
+    3. 访客计数 → 搜索 “不蒜子 / busuanzi”
+    4. 发布备忘：用户说“域名审核”时，绑定 tangmeme.cn 并开启 HTTPS
   -->
 
   <script>
-    document.documentElement.classList.add('js');
-    try {
-      if (localStorage.getItem('tm-theme') === 'dark') {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    } catch (error) {}
+    (function () {
+      document.documentElement.classList.add('js');
+      var theme = 'dark';
+      try {
+        if (localStorage.getItem('tm-theme-v2') === 'light') theme = 'light';
+      } catch (error) {}
+      document.documentElement.dataset.theme = theme;
+    })();
   </script>
+
+  <!-- 访客计数器：不蒜子（第三方统计）。如果不需要，可以删除这行脚本和页面底部的两个计数 span。 -->
+  <script id="busuanziScript" src="https://cdn.busuanzi.cc/busuanzi/3.6.9/busuanzi.min.js" defer></script>
 
   <style>
     /* =========================================================
-       设计变量（改这里，就能换掉整站的气质）
+       设计变量
        ========================================================= */
     :root {
-      color-scheme: light;
+      color-scheme: dark;
       --header-h: 72px;
-
-      --ink: #191711;
-      --paper: #faf5ec;
-      --surface: #fdfaf3;
-      --surface-2: #f0e7d8;
-      --chrome-top: #e6dccd;
-      --chrome-bar: #f0e8db;
-      --address-bg: #fbf7ef;
-      --muted: #6e675c;
-      --line: #d8cebd;
-      --window-border: #272219;
-
-      --accent: #f6502b;
-      --accent-text: #b53712;
-      --cobalt: #2f49ff;
-      --yellow: #ffd34e;
-      --mint: #b9e6cf;
-      --focus: #2f49ff;
-
-      --scene: #d7cebe;
-      --scene-grid: rgba(25, 23, 17, 0.075);
-      --window-shadow: 0 34px 80px -30px rgba(41, 33, 19, 0.55),
-                       0 18px 36px -24px rgba(41, 33, 19, 0.32);
-
-      --toast-bg: #191711;
-      --toast-fg: #faf5ec;
-
-      --contact-bg: #191711;
-      --contact-fg: #faf5ec;
-      --contact-muted: rgba(250, 245, 236, 0.68);
-      --contact-line: rgba(250, 245, 236, 0.18);
-      --contact-accent: #ff7a5c;
 
       --font-serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
       --font-sans: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
       --font-mono: Consolas, "Cascadia Mono", "SFMono-Regular", Menlo, "Noto Sans SC", monospace;
+
+      /* 星空外景（两种主题下都保持深空） */
+      --scene-bg: #030411;
+
+      /* 站内深空主题（默认） */
+      --ink: #f2f7ff;
+      --ink-soft: #d6e3ff;
+      --muted: #96a9d3;
+      --paper: #050817;
+      --paper-2: #070b20;
+
+      --glass: rgba(10, 16, 42, 0.58);
+      --glass-strong: rgba(11, 18, 48, 0.76);
+      --glass-soft: rgba(255, 255, 255, 0.055);
+      --glass-border: rgba(188, 216, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.16);
+      --line: rgba(166, 196, 255, 0.16);
+      --line-strong: rgba(215, 235, 255, 0.30);
+
+      --chrome-top: rgba(7, 11, 28, 0.82);
+      --chrome-bar: rgba(9, 14, 36, 0.78);
+      --tab-active: rgba(18, 27, 63, 0.92);
+      --address-bg: rgba(4, 8, 22, 0.55);
+      --window-bg: rgba(4, 7, 22, 0.42);
+      --window-border: rgba(223, 237, 255, 0.24);
+      --shadow-color: rgba(0, 0, 0, 0.6);
+
+      --cyan: #63e6ff;
+      --blue: #7f9dff;
+      --violet: #b18cff;
+      --magenta: #ff7ad9;
+      --coral: #ff9a86;
+      --gold: #ffd77a;
+      --mint: #8effdf;
+
+      --cyan-ink: #9cecff;
+      --violet-ink: #c6b0ff;
+      --magenta-ink: #ffb0ea;
+      --gold-ink: #ffe2a1;
+      --accent-text: #9cecff;
+
+      --spectrum: linear-gradient(110deg, #63e6ff 0%, #7f9dff 22%, #b18cff 42%, #ff7ad9 63%, #ff9a86 82%, #ffd77a 100%);
+      --spectrum-line: linear-gradient(90deg, transparent, #63e6ff 14%, #b18cff 38%, #ff7ad9 62%, #ffd77a 86%, transparent);
+      --rainbow-border: linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(99, 230, 255, 0.38) 24%, rgba(177, 140, 255, 0.34) 48%, rgba(255, 122, 217, 0.34) 72%, rgba(255, 215, 122, 0.34) 100%);
+      --title-gradient: linear-gradient(102deg, #ffffff 0%, #c9f6ff 28%, #d4c4ff 52%, #ffc8f1 74%, #ffe8b5 100%);
+      --title-glow: drop-shadow(0 0 26px rgba(125, 150, 255, 0.28));
+
+      --spec-1: #63e6ff;
+      --spec-2: #7f9dff;
+      --spec-3: #b18cff;
+      --spec-4: #ff7ad9;
+      --spec-5: #ff9a86;
+      --spec-6: #ffd77a;
+
+      --btn-primary-bg: linear-gradient(110deg, #63e6ff 0%, #9b8cff 48%, #ff7ad9 100%);
+      --btn-primary-fg: #041024;
+      --btn-glow: 0 14px 36px rgba(105, 130, 255, 0.30);
+      --focus: #8df1ff;
+      --glow-soft: rgba(130, 145, 255, 0.18);
+
+      --sky-glow:
+        radial-gradient(circle at 16% 12%, rgba(99, 230, 255, 0.20), transparent 30%),
+        radial-gradient(circle at 84% 8%, rgba(177, 140, 255, 0.26), transparent 34%),
+        radial-gradient(circle at 78% 60%, rgba(255, 122, 217, 0.12), transparent 34%),
+        radial-gradient(circle at 10% 76%, rgba(127, 157, 255, 0.16), transparent 32%),
+        radial-gradient(circle at 54% 100%, rgba(255, 215, 122, 0.08), transparent 36%);
+      --sky-stars:
+        radial-gradient(circle at 22% 26%, rgba(255, 255, 255, 0.8) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 72% 48%, rgba(156, 236, 255, 0.68) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 42% 78%, rgba(255, 176, 234, 0.55) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 88% 84%, rgba(255, 255, 255, 0.48) 0 0.8px, transparent 1.3px),
+        radial-gradient(circle at 6% 58%, rgba(255, 224, 160, 0.5) 0 0.8px, transparent 1.3px);
+      --sky-base: linear-gradient(180deg, #050715 0%, #070b1e 52%, #090a20 100%);
+      --section-edge: rgba(179, 208, 255, 0.14);
+      --hero-glow: radial-gradient(circle at 50% 50%, rgba(99, 230, 255, 0.30), rgba(177, 140, 255, 0.20) 35%, transparent 70%);
+      --marquee-bg: rgba(8, 13, 34, 0.55);
+
+      --toast-bg: rgba(5, 9, 24, 0.94);
+      --toast-fg: #f2f7ff;
+      --toast-border: rgba(226, 240, 255, 0.24);
+
+      --selection-bg: #b18cff;
+      --selection-fg: #050817;
+      --scroll-thumb: rgba(190, 215, 255, 0.34);
+      --scroll-thumb-hover: rgba(190, 215, 255, 0.58);
+
+      --project-hover-glow: rgba(125, 140, 255, 0.22);
+      --chip-bg: rgba(255, 255, 255, 0.06);
+      --chip-border: rgba(205, 226, 255, 0.18);
+
+      /* 联系区固定为深空，不随主题变浅 */
+      --contact-bg: #040715;
+      --contact-fg: #f3f8ff;
+      --contact-muted: rgba(226, 236, 255, 0.67);
+      --contact-line: rgba(215, 232, 255, 0.16);
+      --contact-accent: #9cecff;
+      --contact-accent-gradient: linear-gradient(100deg, #7ceaff 0%, #c5a6ff 45%, #ff9ee4 75%, #ffe0a1 100%);
+      --contact-rainbow: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(99, 230, 255, 0.35) 26%, rgba(177, 140, 255, 0.34) 50%, rgba(255, 122, 217, 0.34) 74%, rgba(255, 215, 122, 0.3) 100%);
     }
 
-    html[data-theme="dark"] {
-      color-scheme: dark;
+    html[data-theme="light"] {
+      color-scheme: light;
 
-      --ink: #f3ecdf;
-      --paper: #16140f;
-      --surface: #201d16;
-      --surface-2: #1d1a14;
-      --chrome-top: #100f0b;
-      --chrome-bar: #191712;
-      --address-bg: #242019;
-      --muted: #a49a8a;
-      --line: #393328;
-      --window-border: #40392d;
+      --ink: #0b1636;
+      --ink-soft: #23325a;
+      --muted: #4c5f89;
+      --paper: #eef4ff;
+      --paper-2: #f7faff;
 
-      --accent: #ff6b45;
-      --accent-text: #ff8a6b;
-      --focus: #ffd34e;
+      --glass: rgba(255, 255, 255, 0.56);
+      --glass-strong: rgba(255, 255, 255, 0.74);
+      --glass-soft: rgba(255, 255, 255, 0.38);
+      --glass-border: rgba(255, 255, 255, 0.70);
+      --glass-highlight: rgba(255, 255, 255, 0.92);
+      --line: rgba(38, 66, 132, 0.16);
+      --line-strong: rgba(38, 66, 132, 0.30);
 
-      --scene: #0b0a08;
-      --scene-grid: rgba(243, 236, 223, 0.065);
-      --window-shadow: 0 40px 100px -28px rgba(0, 0, 0, 0.9),
-                       0 0 0 1px rgba(255, 255, 255, 0.025);
+      --chrome-top: rgba(235, 243, 255, 0.86);
+      --chrome-bar: rgba(246, 250, 255, 0.84);
+      --tab-active: rgba(255, 255, 255, 0.94);
+      --address-bg: rgba(255, 255, 255, 0.58);
+      --window-bg: rgba(236, 243, 255, 0.30);
+      --window-border: rgba(255, 255, 255, 0.55);
+      --shadow-color: rgba(32, 47, 101, 0.28);
 
-      --toast-bg: #f3ecdf;
-      --toast-fg: #16140f;
+      --cyan-ink: #0b6e8a;
+      --violet-ink: #5a37bf;
+      --magenta-ink: #a31d6c;
+      --gold-ink: #87600a;
+      --accent-text: #1d4bbb;
 
-      --contact-bg: #f3ecdf;
-      --contact-fg: #16140f;
-      --contact-muted: rgba(22, 20, 15, 0.68);
-      --contact-line: rgba(22, 20, 15, 0.18);
-      --contact-accent: #b23a16;
+      --spectrum: linear-gradient(110deg, #149bc0 0%, #3f5fe0 22%, #7647cc 42%, #cc2f8f 64%, #d15731 84%, #a67b05 100%);
+      --spectrum-line: linear-gradient(90deg, transparent, #149bc0 14%, #7647cc 38%, #cc2f8f 62%, #b98a16 86%, transparent);
+      --rainbow-border: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(63, 169, 220, 0.48) 24%, rgba(118, 71, 204, 0.40) 48%, rgba(204, 47, 143, 0.38) 72%, rgba(196, 153, 42, 0.40) 100%);
+      --title-gradient: linear-gradient(102deg, #0c1738 0%, #1d3f9f 28%, #5b2fc2 52%, #a51b74 74%, #8a5b00 100%);
+      --title-glow: drop-shadow(0 0 18px rgba(78, 79, 220, 0.16));
+
+      --spec-1: #1387b8;
+      --spec-2: #3354d8;
+      --spec-3: #7a42cc;
+      --spec-4: #c82a89;
+      --spec-5: #d4602a;
+      --spec-6: #b1850b;
+
+      --btn-primary-bg: linear-gradient(110deg, #2149cc 0%, #6f3dcc 50%, #bb2f8b 100%);
+      --btn-primary-fg: #ffffff;
+      --btn-glow: 0 14px 34px rgba(86, 77, 210, 0.25);
+      --focus: #2149cc;
+      --glow-soft: rgba(120, 140, 255, 0.22);
+
+      --sky-glow:
+        radial-gradient(circle at 16% 10%, rgba(121, 225, 255, 0.55), transparent 32%),
+        radial-gradient(circle at 84% 8%, rgba(202, 166, 255, 0.56), transparent 36%),
+        radial-gradient(circle at 78% 58%, rgba(255, 186, 228, 0.36), transparent 36%),
+        radial-gradient(circle at 10% 78%, rgba(155, 255, 222, 0.34), transparent 34%),
+        radial-gradient(circle at 54% 100%, rgba(255, 226, 164, 0.28), transparent 38%);
+      --sky-stars:
+        radial-gradient(circle at 22% 26%, rgba(43, 77, 163, 0.35) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 72% 48%, rgba(90, 55, 170, 0.28) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 42% 78%, rgba(174, 38, 120, 0.24) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 88% 84%, rgba(130, 96, 12, 0.30) 0 0.7px, transparent 1.1px),
+        radial-gradient(circle at 8% 36%, rgba(36, 126, 160, 0.28) 0 0.7px, transparent 1.1px);
+      --sky-base: linear-gradient(180deg, #f8fbff 0%, #eef4ff 52%, #e9edff 100%);
+      --section-edge: rgba(50, 82, 160, 0.16);
+      --hero-glow: radial-gradient(circle at 50% 50%, rgba(109, 190, 255, 0.38), rgba(195, 147, 255, 0.26) 35%, transparent 70%);
+      --marquee-bg: rgba(255, 255, 255, 0.40);
+
+      --selection-bg: #6e4bd8;
+      --selection-fg: #f7fbff;
+      --scroll-thumb: rgba(48, 79, 150, 0.32);
+      --scroll-thumb-hover: rgba(48, 79, 150, 0.55);
+
+      --project-hover-glow: rgba(115, 123, 255, 0.22);
+      --chip-bg: rgba(255, 255, 255, 0.55);
+      --chip-border: rgba(55, 88, 160, 0.18);
     }
 
     /* =========================================================
-       基础重置
+       基础
        ========================================================= */
     *,
     *::before,
@@ -132,7 +246,7 @@
       grid-template-columns: minmax(0, 1fr);
       place-items: center;
       overflow: hidden;
-      background: var(--scene);
+      background: var(--scene-bg);
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 15px;
@@ -156,8 +270,8 @@
     }
 
     ::selection {
-      background: var(--accent);
-      color: #17150f;
+      background: var(--selection-bg);
+      color: var(--selection-fg);
     }
 
     :focus-visible {
@@ -165,12 +279,31 @@
       outline-offset: 3px;
     }
 
-    .accent {
-      color: var(--accent);
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .hl {
+      color: var(--accent-text);
+    }
+
+    .spectrum-text {
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .spark {
+      display: inline-block;
+      background: var(--spectrum);
+      clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+      filter: drop-shadow(0 0 12px rgba(150, 160, 255, 0.5));
     }
 
     /* =========================================================
-       浏览器外面的布景
+       外景：深空、星云与星点
        ========================================================= */
     .scene {
       position: fixed;
@@ -178,71 +311,122 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: var(--scene);
+      background:
+        radial-gradient(ellipse at 14% 16%, rgba(99, 230, 255, 0.18), transparent 44%),
+        radial-gradient(ellipse at 86% 12%, rgba(155, 123, 255, 0.26), transparent 50%),
+        radial-gradient(ellipse at 78% 88%, rgba(255, 112, 217, 0.18), transparent 42%),
+        radial-gradient(ellipse at 18% 82%, rgba(255, 215, 122, 0.08), transparent 40%),
+        linear-gradient(155deg, #030511 0%, #05081a 45%, #07061a 100%);
     }
 
-    .scene::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(var(--scene-grid) 1px, transparent 1px),
-        linear-gradient(90deg, var(--scene-grid) 1px, transparent 1px);
-      background-size: 42px 42px;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 78%);
-      mask-image: radial-gradient(ellipse at 50% 45%, #000 15%, transparent 78%);
-    }
-
-    .scene__shape {
+    .scene__nebula {
       position: absolute;
       display: block;
-    }
-
-    .scene__shape--blue {
-      width: clamp(340px, 44vw, 640px);
-      aspect-ratio: 1;
-      top: -17vw;
-      right: -9vw;
       border-radius: 50%;
-      background: var(--cobalt);
+      filter: blur(90px);
+      opacity: 0.55;
     }
 
-    .scene__shape--orange {
-      width: clamp(190px, 21vw, 310px);
+    .scene__nebula--a {
+      width: clamp(320px, 44vw, 660px);
       aspect-ratio: 1;
-      left: -4.5vw;
-      bottom: -8vw;
-      border-radius: 34%;
-      background: var(--accent);
-      transform: rotate(22deg);
+      top: -22vw;
+      right: -10vw;
+      background: #3e55ff;
     }
 
-    .scene__shape--ring {
-      width: clamp(100px, 12vw, 170px);
+    .scene__nebula--b {
+      width: clamp(260px, 34vw, 500px);
       aspect-ratio: 1;
-      top: 7vh;
-      left: 4.5vw;
-      border: clamp(16px, 2.1vw, 28px) solid var(--yellow);
+      bottom: -18vw;
+      left: -8vw;
+      background: #ff3fb4;
+      opacity: 0.32;
+    }
+
+    .scene__nebula--c {
+      width: clamp(180px, 24vw, 330px);
+      aspect-ratio: 1;
+      top: 32%;
+      left: -10vw;
+      background: #22d3ee;
+      opacity: 0.20;
+    }
+
+    .scene__halo {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(84vw, 1120px);
+      aspect-ratio: 1.2;
+      transform: translate(-50%, -50%) rotate(-16deg);
       border-radius: 50%;
+      background: conic-gradient(
+        from 210deg,
+        rgba(99, 230, 255, 0) 0deg,
+        rgba(99, 230, 255, 0.16) 55deg,
+        rgba(177, 140, 255, 0.20) 110deg,
+        rgba(255, 122, 217, 0.14) 170deg,
+        rgba(255, 215, 122, 0.10) 230deg,
+        rgba(99, 230, 255, 0) 310deg
+      );
+      filter: blur(78px);
+      opacity: 0.75;
     }
 
-    .scene__shape--dots {
-      width: 150px;
-      height: 150px;
-      right: 4.5vw;
-      bottom: 6vh;
-      background-image: radial-gradient(var(--ink) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
-      opacity: 0.22;
-      transform: rotate(9deg);
+    .scene__beam {
+      position: absolute;
+      top: 38%;
+      left: -18%;
+      width: 92vw;
+      height: 18vw;
+      min-height: 150px;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(99, 230, 255, 0.16) 26%,
+        rgba(177, 140, 255, 0.22) 48%,
+        rgba(255, 122, 217, 0.16) 70%,
+        transparent 100%
+      );
+      filter: blur(80px);
+      transform: rotate(-25deg);
+      opacity: 0.55;
     }
 
-    html[data-theme="dark"] .scene__shape {
-      opacity: 0.8;
+    .starfield {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .scene__orbit {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      display: block;
+      border-radius: 50%;
+      border: 1px solid rgba(188, 215, 255, 0.13);
+      pointer-events: none;
+    }
+
+    .scene__orbit--a {
+      width: min(1440px, 118vw);
+      aspect-ratio: 1.6;
+      transform: translate(-50%, -50%) rotate(-17deg);
+    }
+
+    .scene__orbit--b {
+      width: min(1160px, 92vw);
+      aspect-ratio: 1.55;
+      transform: translate(-50%, -50%) rotate(13deg);
+      border-color: rgba(255, 196, 247, 0.09);
     }
 
     /* =========================================================
-       窗口外壳
+       窗口外壳与浏览器 Chrome
        ========================================================= */
     .browser {
       position: relative;
@@ -255,11 +439,32 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border: 1.5px solid var(--window-border);
-      border-radius: 20px;
-      background: var(--surface);
-      box-shadow: var(--window-shadow);
-      isolation: isolate;
+      border: 1px solid var(--window-border);
+      border-radius: 22px;
+      background: var(--window-bg);
+      box-shadow:
+        0 36px 100px -30px var(--shadow-color),
+        0 0 0 1px var(--glass-highlight) inset,
+        0 0 90px rgba(99, 120, 255, 0.16),
+        0 0 160px rgba(177, 140, 255, 0.10);
+    }
+
+    @supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+      .browser::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 45;
+        padding: 1px;
+        border-radius: inherit;
+        background: var(--rainbow-border);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.85;
+      }
     }
 
     .browser__chrome {
@@ -268,7 +473,6 @@
       flex: none;
     }
 
-    /* 标签栏 */
     .tabbar {
       position: relative;
       height: 42px;
@@ -278,7 +482,10 @@
       gap: 11px;
       overflow: hidden;
       background: var(--chrome-top);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(140%);
       border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .traffic {
@@ -294,9 +501,9 @@
       display: block;
       width: 12px;
       height: 12px;
-      border: 1px solid rgba(23, 21, 15, 0.28);
+      border: 1px solid rgba(3, 6, 18, 0.35);
       border-radius: 50%;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 12px rgba(255, 255, 255, 0.08);
     }
 
     .traffic span:nth-child(1) { background: #ff5f57; }
@@ -308,39 +515,42 @@
       z-index: 2;
       align-self: flex-end;
       min-width: 0;
-      max-width: 270px;
+      max-width: 280px;
       height: 34px;
       margin-bottom: -1px;
       padding: 0 7px 0 10px;
       display: flex;
       align-items: center;
       gap: 8px;
-      background: var(--chrome-bar);
+      background: var(--tab-active);
       border: 1px solid var(--line);
-      border-bottom-color: var(--chrome-bar);
-      border-radius: 11px 11px 0 0;
+      border-bottom-color: var(--tab-active);
+      border-radius: 12px 12px 0 0;
       color: var(--ink);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .tab__icon {
       flex: none;
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       display: grid;
       place-items: center;
       border-radius: 5px;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--spectrum);
+      color: #051024;
       font-family: var(--font-mono);
       font-size: 7px;
       font-weight: 700;
       letter-spacing: -0.04em;
       line-height: 1;
+      box-shadow: 0 0 14px rgba(120, 150, 255, 0.35);
     }
 
     .tab__title {
       min-width: 0;
       overflow: hidden;
+      color: var(--ink);
       font-size: 12px;
       font-weight: 500;
       line-height: 1;
@@ -367,7 +577,7 @@
     }
 
     .tab__close:hover {
-      background: color-mix(in srgb, var(--ink) 10%, transparent);
+      background: var(--glass-soft);
       color: var(--ink);
     }
 
@@ -392,7 +602,7 @@
     }
 
     .newtab:hover {
-      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      background: var(--glass-soft);
       color: var(--ink);
     }
 
@@ -408,7 +618,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 工具栏 */
     .toolbar {
       height: 48px;
       padding: 0 14px;
@@ -416,7 +625,10 @@
       align-items: center;
       gap: 10px;
       background: var(--chrome-bar);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(140%);
       border-bottom: 1px solid var(--line);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .nav-controls {
@@ -434,15 +646,16 @@
       flex: none;
       padding: 0;
       border: 0;
-      border-radius: 9px;
+      border-radius: 10px;
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
     }
 
     .icon-btn:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--ink) 9%, transparent);
+      background: var(--glass-soft);
+      box-shadow: 0 0 20px var(--glow-soft);
     }
 
     .icon-btn:disabled {
@@ -474,25 +687,27 @@
       background: var(--address-bg);
       border: 1px solid var(--line);
       border-radius: 999px;
-      box-shadow: inset 0 1px 2px rgba(23, 21, 15, 0.04);
-      transition: border-color 0.2s ease;
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 0 var(--glass-highlight);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .addressbar:hover {
-      border-color: color-mix(in srgb, var(--ink) 32%, var(--line));
+      border-color: var(--line-strong);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 0 var(--glass-highlight), 0 0 0 3px var(--glow-soft);
     }
 
     .browser__chrome .addressbar__lock {
       flex: none;
       width: 13px;
       height: 13px;
-      color: var(--muted);
+      color: var(--accent-text);
     }
 
     .address {
       flex: 1 1 auto;
       min-width: 0;
       overflow: hidden;
+      color: var(--ink);
       font-family: var(--font-mono);
       font-size: 12px;
       line-height: 1;
@@ -504,8 +719,12 @@
       color: var(--muted);
     }
 
-    .address__path {
+    .address__domain {
       color: var(--ink);
+    }
+
+    .address__path {
+      color: var(--accent-text);
       font-weight: 700;
     }
 
@@ -521,11 +740,11 @@
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
     }
 
     .star:hover {
-      background: color-mix(in srgb, var(--ink) 8%, transparent);
+      background: var(--glass-soft);
       color: var(--ink);
     }
 
@@ -539,7 +758,8 @@
     }
 
     .star.is-active {
-      color: var(--accent);
+      color: var(--gold);
+      filter: drop-shadow(0 0 8px rgba(255, 215, 122, 0.55));
     }
 
     .star.is-active svg {
@@ -553,10 +773,11 @@
       border: 1px solid var(--line);
       border-radius: 50%;
       background: var(--address-bg);
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
     }
 
     .theme-toggle:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--ink) 8%, var(--address-bg));
+      background: var(--glass-soft);
     }
 
     .theme-toggle svg {
@@ -565,15 +786,19 @@
     }
 
     .theme-toggle .icon-sun {
-      display: none;
-    }
-
-    html[data-theme="dark"] .theme-toggle .icon-sun {
       display: block;
     }
 
-    html[data-theme="dark"] .theme-toggle .icon-moon {
+    .theme-toggle .icon-moon {
       display: none;
+    }
+
+    html[data-theme="light"] .theme-toggle .icon-sun {
+      display: none;
+    }
+
+    html[data-theme="light"] .theme-toggle .icon-moon {
+      display: block;
     }
 
     .icon-btn.is-spinning svg {
@@ -581,7 +806,7 @@
     }
 
     /* =========================================================
-       窗口里的网页
+       窗口内的网页 / 星空背景
        ========================================================= */
     .viewport {
       position: relative;
@@ -590,9 +815,12 @@
       overflow-x: hidden;
       overflow-y: auto;
       overscroll-behavior: contain;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: var(--sky-stars), var(--sky-glow), var(--sky-base);
+      background-repeat: repeat, repeat, repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      background-size: 190px 190px, 240px 240px, 300px 300px, 360px 360px, 430px 430px, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
       scrollbar-width: thin;
-      scrollbar-color: color-mix(in srgb, var(--ink) 36%, transparent) transparent;
+      scrollbar-color: var(--scroll-thumb) transparent;
     }
 
     .viewport:focus-visible {
@@ -611,12 +839,12 @@
     .viewport::-webkit-scrollbar-thumb {
       border: 3px solid transparent;
       border-radius: 999px;
-      background: color-mix(in srgb, var(--ink) 34%, transparent);
+      background: var(--scroll-thumb);
       background-clip: content-box;
     }
 
     .viewport::-webkit-scrollbar-thumb:hover {
-      background: color-mix(in srgb, var(--ink) 58%, transparent);
+      background: var(--scroll-thumb-hover);
       background-clip: content-box;
     }
 
@@ -626,9 +854,10 @@
       left: 16px;
       z-index: 45;
       padding: 10px 14px;
+      border: 1px solid var(--glass-border);
       border-radius: 10px;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--glass-strong);
+      color: var(--ink);
       font-size: 12px;
       font-weight: 600;
       text-decoration: none;
@@ -645,10 +874,37 @@
       scroll-margin-top: calc(var(--header-h, 72px) + 8px);
     }
 
-    .section[id]:not(#home) {
+    .section[id] {
       scroll-margin-top: var(--header-h, 72px);
     }
 
+    /* 玻璃 + 虹彩描边 */
+    .rim {
+      position: relative;
+    }
+
+    @supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+      .rim::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        padding: 1px;
+        border-radius: inherit;
+        background: var(--rainbow-border);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.72;
+        transition: opacity 0.35s ease;
+      }
+    }
+
+    /* =========================================================
+       站内导航
+       ========================================================= */
     .site-header {
       position: sticky;
       top: 0;
@@ -658,17 +914,15 @@
       display: flex;
       align-items: center;
       gap: 16px;
-      background: var(--paper);
-      background: color-mix(in srgb, var(--paper) 88%, transparent);
-      -webkit-backdrop-filter: blur(14px) saturate(1.1);
-      backdrop-filter: blur(14px) saturate(1.1);
+      background: var(--glass-strong);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      backdrop-filter: blur(20px) saturate(135%);
       border-bottom: 1px solid transparent;
+      box-shadow: inset 0 1px 0 var(--glass-highlight);
       transition: border-color 0.25s ease, background-color 0.25s ease;
     }
 
     .site-header.is-scrolled {
-      background: var(--paper);
-      background: color-mix(in srgb, var(--paper) 95%, transparent);
       border-bottom-color: var(--line);
     }
 
@@ -682,36 +936,24 @@
     }
 
     .brand__mark {
-      position: relative;
       width: 32px;
       height: 32px;
       display: grid;
       place-items: center;
       border-radius: 9px;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--spectrum);
+      color: #061025;
       font-family: var(--font-mono);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1;
+      box-shadow: 0 0 22px rgba(120, 150, 255, 0.32);
       transition: transform 0.25s ease;
     }
 
-    .brand__mark::after {
-      content: "";
-      position: absolute;
-      top: -3px;
-      right: -3px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 1.5px solid var(--paper);
-    }
-
     .brand:hover .brand__mark {
-      transform: rotate(-7deg) scale(1.03);
+      transform: rotate(-7deg) scale(1.04);
     }
 
     .brand__name {
@@ -732,6 +974,7 @@
 
     .site-nav a {
       padding: 9px 13px;
+      border: 1px solid transparent;
       border-radius: 999px;
       color: var(--muted);
       font-size: 13px;
@@ -739,18 +982,20 @@
       line-height: 1;
       white-space: nowrap;
       text-decoration: none;
-      transition: color 0.2s ease, background-color 0.2s ease;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .site-nav a:hover {
       color: var(--ink);
-      background: color-mix(in srgb, var(--ink) 7%, transparent);
+      background: var(--glass-soft);
     }
 
     .site-nav a.is-active,
     .site-nav a.is-active:hover {
-      color: var(--paper);
-      background: var(--ink);
+      color: var(--ink);
+      background: var(--glass-soft);
+      border-color: var(--line-strong);
+      box-shadow: inset 0 1px 0 var(--glass-highlight), 0 0 20px var(--glow-soft);
     }
 
     .header-actions {
@@ -777,8 +1022,8 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #2da65a;
-      box-shadow: 0 0 0 3px rgba(45, 166, 90, 0.15);
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(142, 255, 223, 0.14), 0 0 12px rgba(142, 255, 223, 0.5);
     }
 
     .header-cta {
@@ -786,26 +1031,28 @@
       align-items: center;
       gap: 5px;
       padding: 8px 14px;
-      border: 1.5px solid var(--ink);
+      border: 1px solid var(--line-strong);
       border-radius: 999px;
-      background: transparent;
+      background: var(--glass-soft);
       color: var(--ink);
       font-size: 12px;
       font-weight: 600;
       line-height: 1;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .header-cta:hover {
-      background: var(--ink);
-      color: var(--paper);
       transform: translateY(-1px);
+      box-shadow: 0 0 24px var(--glow-soft);
     }
 
-    /* 通用区块样式 */
+    /* =========================================================
+       通用区块
+       ========================================================= */
     .section {
+      position: relative;
       padding: clamp(62px, 8.5vh, 90px) clamp(22px, 4.2vw, 52px);
     }
 
@@ -818,7 +1065,7 @@
 
     .section-head__no {
       flex: none;
-      color: var(--accent-text);
+      color: var(--cyan-ink);
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.08em;
@@ -841,32 +1088,70 @@
       background: var(--line);
     }
 
-    .section-head__more {
+    .section-head__meta {
       flex: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin: -7px 0;
-      padding: 7px 0;
-      border: 0;
-      border-bottom: 1px solid transparent;
-      background: transparent;
-      color: var(--ink);
+      color: var(--muted);
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.08em;
       line-height: 1;
       white-space: nowrap;
+    }
+
+    /* =========================================================
+       按钮
+       ========================================================= */
+    .btn {
+      min-height: 46px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-decoration: none;
       cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
     }
 
-    .section-head__more:hover {
-      border-bottom-color: var(--ink);
+    .btn--primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      box-shadow: var(--btn-glow);
     }
 
-    .hl {
-      color: var(--accent);
+    .btn--primary:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 0 18px 40px rgba(105, 130, 255, 0.36);
+    }
+
+    .btn--ghost {
+      border-color: var(--line-strong);
+      background: var(--glass-soft);
+      color: var(--ink);
+    }
+
+    .btn--ghost:hover {
+      background: var(--glass-strong);
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px var(--glow-soft);
+    }
+
+    .btn__arrow {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1;
+      transition: transform 0.22s ease;
+    }
+
+    .btn:hover .btn__arrow {
+      transform: translate(2px, -2px);
     }
 
     /* =========================================================
@@ -877,10 +1162,29 @@
       min-height: calc(var(--vh, 640px) - var(--header-h, 72px));
       padding: 36px clamp(22px, 4.2vw, 52px) 48px;
       display: grid;
-      grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+      grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
       align-items: center;
       gap: clamp(28px, 4.5vw, 60px);
-      background: var(--paper);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: -120px;
+      width: min(42vw, 500px);
+      aspect-ratio: 1;
+      transform: translateY(-50%);
+      background: var(--hero-glow);
+      filter: blur(44px);
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    .hero__copy,
+    .hero__visual {
+      position: relative;
+      z-index: 1;
     }
 
     .hero__copy {
@@ -897,27 +1201,28 @@
       font-family: var(--font-mono);
       font-size: 10px;
       letter-spacing: 0.14em;
-      line-height: 1.4;
+      line-height: 1.5;
       text-transform: uppercase;
     }
 
     .eyebrow__dot {
       position: relative;
       flex: none;
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: var(--accent);
+      background: var(--spectrum);
+      box-shadow: 0 0 14px rgba(120, 175, 255, 0.55);
     }
 
     .eyebrow__dot::after {
       content: "";
       position: absolute;
       inset: -4px;
-      border: 1px solid var(--accent);
+      border: 1px solid var(--cyan);
       border-radius: 50%;
       opacity: 0;
-      animation: ping 2.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+      animation: ping 2.8s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
 
     .hero__hi {
@@ -942,9 +1247,22 @@
       white-space: nowrap;
     }
 
+    .hero__name {
+      display: inline-block;
+      background: var(--title-gradient);
+      background-size: 180% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      filter: var(--title-glow);
+      animation: spectrum-pan 16s ease-in-out infinite alternate;
+    }
+
     .hero__period {
       margin-left: 0.015em;
-      color: var(--accent);
+      color: var(--gold-ink);
+      text-shadow: 0 0 26px rgba(255, 215, 122, 0.40);
     }
 
     .hero__underline {
@@ -956,17 +1274,18 @@
       height: 20px;
       overflow: visible;
       pointer-events: none;
+      filter: drop-shadow(0 0 7px rgba(135, 165, 255, 0.5));
     }
 
     .hero__underline path {
       fill: none;
-      stroke: var(--accent);
-      stroke-width: 6px;
+      stroke: url(#hero-line-gradient);
+      stroke-width: 5.5px;
       stroke-linecap: round;
       vector-effect: non-scaling-stroke;
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      animation: draw-line 1.1s 0.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+      animation: draw-line 1.2s 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards;
     }
 
     .hero__lead {
@@ -974,75 +1293,26 @@
       max-width: 36em;
       color: var(--muted);
       font-size: clamp(0.95rem, 1.15vw, 1.02rem);
-      line-height: 1.85;
+      line-height: 1.9;
       letter-spacing: 0.005em;
+      text-wrap: pretty;
     }
 
-    .nowrap {
-      white-space: nowrap;
+    .hero__lead .hl {
+      color: var(--accent-text);
+      font-weight: 600;
     }
 
     .hero__actions {
-      margin-top: 30px;
+      margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
     }
 
-    .btn {
-      min-height: 46px;
-      padding: 0 20px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1.5px solid var(--ink);
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-      white-space: nowrap;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease,
-        color 0.22s ease, border-color 0.22s ease;
-    }
-
-    .btn--solid {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .btn--solid:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0 var(--accent);
-    }
-
-    .btn--ghost {
-      background: transparent;
-      color: var(--ink);
-    }
-
-    .btn--ghost:hover {
-      background: color-mix(in srgb, var(--ink) 6%, transparent);
-      transform: translateY(-2px);
-    }
-
-    .btn__arrow {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      line-height: 1;
-      transition: transform 0.22s ease;
-    }
-
-    .btn:hover .btn__arrow {
-      transform: translate(2px, -2px);
-    }
-
     .hero__meta {
-      max-width: 560px;
-      margin: 38px 0 0;
+      max-width: 580px;
+      margin: 36px 0 0;
       padding-top: 20px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1063,16 +1333,26 @@
     .hero__meta dd {
       margin: 0;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 6px;
       color: var(--ink);
       font-size: 13px;
       font-weight: 600;
-      line-height: 1.45;
+      line-height: 1.5;
+    }
+
+    .meta-dot {
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin-top: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(142, 255, 223, 0.14), 0 0 12px rgba(142, 255, 223, 0.5);
     }
 
     .hero__scroll {
-      margin-top: 28px;
+      margin-top: 26px;
       display: inline-flex;
       align-items: center;
       gap: 9px;
@@ -1090,62 +1370,90 @@
     }
 
     .hero__scroll-icon {
-      width: 26px;
-      height: 26px;
+      width: 27px;
+      height: 27px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--line);
+      border: 1px solid var(--line-strong);
       border-radius: 50%;
+      background: var(--glass-soft);
+      color: var(--ink);
       font-family: var(--font-sans);
       font-size: 12px;
       animation: nudge 2.4s ease-in-out infinite;
     }
 
-    .meta-dot {
-      flex: none;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #2da65a;
-      box-shadow: 0 0 0 3px rgba(45, 166, 90, 0.14);
-    }
-
+    /* 光学档案卡 */
     .hero__visual {
       position: relative;
       justify-self: end;
-      width: min(100%, 352px);
-      padding: 10px 16px 28px 26px;
+      width: min(100%, 360px);
+      padding: 10px 12px 30px 24px;
     }
 
-    .id-card {
+    .hero__visual::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: 50%;
+      left: 50%;
+      width: 128%;
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: conic-gradient(
+        from 180deg,
+        rgba(99, 230, 255, 0.30),
+        rgba(177, 140, 255, 0.24),
+        rgba(255, 122, 217, 0.20),
+        rgba(255, 215, 122, 0.16),
+        rgba(99, 230, 255, 0.30)
+      );
+      filter: blur(54px);
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .profile-card {
       position: relative;
       z-index: 1;
       padding: 18px 18px 16px;
-      overflow: visible;
-      color: #fdf8ef;
-      background-color: var(--cobalt);
-      background-image:
-        radial-gradient(rgba(253, 248, 239, 0.18) 1.2px, transparent 1.2px),
-        linear-gradient(135deg, rgba(255, 255, 255, 0.08), transparent 45%);
-      background-size: 13px 13px, 100% 100%;
-      border: 1.5px solid var(--ink);
-      border-radius: 26px;
-      box-shadow: 8px 9px 0 var(--ink);
-      transform: rotate(2.4deg);
-      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      color: #f1f7ff;
+      background:
+        radial-gradient(circle at 20% 0%, rgba(99, 230, 255, 0.17), transparent 36%),
+        radial-gradient(circle at 100% 100%, rgba(255, 122, 217, 0.14), transparent 40%),
+        linear-gradient(155deg, rgba(18, 27, 66, 0.88), rgba(6, 10, 28, 0.84));
+      border: 1px solid rgba(197, 222, 255, 0.22);
+      border-radius: 28px;
+      box-shadow:
+        0 30px 76px -24px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 0 70px rgba(105, 125, 255, 0.16);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      transform: rotate(2deg);
+      transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .id-card:hover {
+    .profile-card.rim::before {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.74), rgba(99, 230, 255, 0.50) 25%, rgba(177, 140, 255, 0.40) 50%, rgba(255, 122, 217, 0.45) 76%, rgba(255, 215, 122, 0.42) 100%);
+      opacity: 0.9;
+    }
+
+    .profile-card:hover {
       transform: rotate(0deg) translate(-2px, -4px);
-      box-shadow: 11px 13px 0 var(--ink);
+      box-shadow:
+        0 36px 84px -24px rgba(0, 0, 0, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 86px rgba(115, 135, 255, 0.24);
     }
 
-    .id-card__top {
+    .profile-card__top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      color: rgba(236, 246, 255, 0.92);
       font-family: var(--font-mono);
       font-size: 9.5px;
       font-weight: 700;
@@ -1154,56 +1462,52 @@
       text-transform: uppercase;
     }
 
-    .id-card__online {
+    .profile-card__online {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      color: rgba(226, 242, 255, 0.75);
       font-size: 8.5px;
       letter-spacing: 0.06em;
     }
 
-    .id-card__online span {
+    .profile-card__online span {
       width: 6px;
       height: 6px;
       border-radius: 50%;
       background: var(--mint);
-      box-shadow: 0 0 0 3px rgba(185, 230, 207, 0.18);
+      box-shadow: 0 0 0 3px rgba(142, 255, 223, 0.14), 0 0 12px rgba(142, 255, 223, 0.65);
     }
 
-    .id-card__art {
+    .profile-card__art {
       padding: 2px 0;
     }
 
-    .mascot {
+    .prism-art {
       width: 100%;
-      max-width: 270px;
+      max-width: 282px;
       height: auto;
       margin: 0 auto;
-      filter: drop-shadow(5px 6px 0 rgba(23, 21, 15, 0.35));
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.34));
     }
 
-    .mascot__rays {
-      transform-box: view-box;
-      transform-origin: 160px 160px;
-      animation: spin 80s linear infinite;
-    }
-
-    .id-card__bottom {
+    .profile-card__bottom {
       padding-top: 12px;
-      padding-left: 34px;
+      padding-left: 42px;
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      border-top: 1px solid rgba(253, 248, 239, 0.28);
+      border-top: 1px solid rgba(253, 248, 239, 0.22);
     }
 
-    .id-card__who {
+    .profile-card__who {
       min-width: 0;
     }
 
-    .id-card__who strong {
+    .profile-card__who strong {
       display: block;
+      color: #f4f9ff;
       font-family: var(--font-serif);
       font-size: clamp(1.35rem, 2vw, 1.65rem);
       font-weight: 700;
@@ -1211,19 +1515,19 @@
       line-height: 1;
     }
 
-    .id-card__role {
+    .profile-card__role {
       display: block;
       margin-top: 6px;
-      color: rgba(253, 248, 239, 0.78);
+      color: rgba(236, 246, 255, 0.74);
       font-size: 10.5px;
       letter-spacing: 0.02em;
       line-height: 1.4;
     }
 
-    .id-card__no {
+    .profile-card__no {
       flex: none;
       padding-bottom: 2px;
-      color: rgba(253, 248, 239, 0.7);
+      color: rgba(236, 246, 255, 0.66);
       font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.04em;
@@ -1233,71 +1537,56 @@
 
     .spin-badge {
       position: absolute;
-      left: -24px;
-      bottom: -14px;
+      left: -16px;
+      bottom: -4px;
       z-index: 2;
       width: 90px;
       height: 90px;
       display: grid;
       place-items: center;
-      border: 1.5px solid #17150f;
+      border: 1px solid rgba(220, 238, 255, 0.38);
       border-radius: 50%;
-      background: var(--yellow);
-      color: #17150f;
-      box-shadow: 4px 4px 0 #17150f;
+      background: rgba(6, 11, 31, 0.72);
+      color: #e5f7ff;
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 28px rgba(112, 142, 255, 0.24);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
     }
 
     .spin-badge svg {
-      width: 82px;
-      height: 82px;
-      animation: spin 20s linear infinite;
+      width: 80px;
+      height: 80px;
+      animation: spin 22s linear infinite;
     }
 
     .spin-badge text {
-      fill: #17150f;
+      fill: #cbefff;
       font-family: var(--font-mono);
-      font-size: 8.8px;
+      font-size: 8.6px;
       font-weight: 700;
-      letter-spacing: 1.9px;
-    }
-
-    .sticker {
-      position: absolute;
-      z-index: 3;
-      border: 1.5px solid #17150f;
-      color: #17150f;
-      box-shadow: 3px 3px 0 #17150f;
+      letter-spacing: 1.85px;
     }
 
     .sticker--hi {
-      top: -20px;
-      right: 2px;
+      position: absolute;
+      z-index: 3;
+      top: -18px;
+      right: 0;
       padding: 7px 14px 8px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 999px;
-      background: var(--yellow);
+      background: linear-gradient(110deg, #b8f5ff 0%, #d7c6ff 48%, #ffc1ee 100%);
+      color: #061025;
       font-family: Georgia, "Noto Serif SC", serif;
       font-size: 20px;
       font-style: italic;
       font-weight: 700;
       line-height: 1;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
       transform: rotate(8deg);
-    }
-
-    .sticker--star {
-      top: 44%;
-      left: 5px;
-      width: 42px;
-      height: 42px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: var(--accent);
-      transform: rotate(-13deg);
-    }
-
-    .sticker--star svg {
-      width: 21px;
-      height: 21px;
     }
 
     /* 首屏入场 */
@@ -1309,22 +1598,38 @@
     }
 
     /* =========================================================
-       滚动字幕
+       滚动光谱带
        ========================================================= */
     .marquee {
       position: relative;
       overflow: hidden;
       padding: 13px 0;
-      background: var(--ink);
-      color: var(--paper);
-      border-top: 1.5px solid var(--ink);
-      border-bottom: 1.5px solid var(--ink);
+      background: var(--marquee-bg);
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
     }
+
+    .marquee::before,
+    .marquee::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--spectrum-line);
+      opacity: 0.75;
+    }
+
+    .marquee::before { top: 0; }
+    .marquee::after { bottom: 0; }
 
     .marquee__track {
       display: flex;
       width: max-content;
-      animation: marquee 34s linear infinite;
+      animation: marquee 36s linear infinite;
     }
 
     .marquee:hover .marquee__track {
@@ -1340,7 +1645,7 @@
     .marquee__item {
       flex: none;
       font-family: var(--font-serif);
-      font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+      font-size: clamp(1.02rem, 1.5vw, 1.28rem);
       font-style: italic;
       font-weight: 600;
       letter-spacing: 0.02em;
@@ -1350,18 +1655,22 @@
 
     .marquee__dot {
       flex: none;
+      width: 8px;
+      height: 8px;
       margin: 0 22px;
-      color: var(--accent);
-      font-family: var(--font-sans);
-      font-size: 1.05rem;
-      line-height: 1;
+      background: var(--spectrum);
+      clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
     }
 
     /* =========================================================
        01 / ABOUT
        ========================================================= */
     .about {
-      background: var(--paper);
+      background: linear-gradient(180deg, transparent, rgba(4, 8, 24, 0.18) 40%, transparent);
+    }
+
+    html[data-theme="light"] .about {
+      background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.18) 40%, transparent);
     }
 
     .about__grid {
@@ -1375,28 +1684,40 @@
       margin: 0;
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: clamp(2.7rem, 4.6vw, 4.3rem);
+      font-size: clamp(2.6rem, 4.2vw, 3.45rem);
       font-weight: 700;
       letter-spacing: -0.045em;
-      line-height: 1.08;
+      line-height: 1.1;
       text-wrap: balance;
     }
 
+    .about__break {
+      display: none;
+    }
+
     .now-card {
-      max-width: 292px;
+      max-width: 330px;
       margin-top: 34px;
-      padding: 18px 18px 16px;
-      color: #17150f;
-      background: var(--yellow);
-      border: 1.5px solid #17150f;
-      border-radius: 16px;
-      box-shadow: 5px 5px 0 var(--ink);
-      transform: rotate(-2.2deg);
-      transition: transform 0.3s ease;
+      padding: 20px 20px 17px;
+      color: var(--ink);
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      box-shadow:
+        0 24px 60px -30px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 var(--glass-highlight);
+      -webkit-backdrop-filter: blur(18px) saturate(135%);
+      backdrop-filter: blur(18px) saturate(135%);
+      transform: rotate(-1.4deg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .now-card:hover {
       transform: rotate(0deg) translateY(-2px);
+      box-shadow:
+        0 28px 70px -30px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 var(--glass-highlight),
+        0 0 38px var(--glow-soft);
     }
 
     .now-card__top {
@@ -1404,7 +1725,9 @@
       padding-bottom: 10px;
       display: flex;
       justify-content: space-between;
-      border-bottom: 1px solid rgba(23, 21, 15, 0.25);
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
       font-family: var(--font-mono);
       font-size: 9.5px;
       font-weight: 700;
@@ -1415,8 +1738,9 @@
     .now-card strong {
       display: block;
       margin-bottom: 7px;
+      color: var(--ink);
       font-family: var(--font-serif);
-      font-size: 1.15rem;
+      font-size: 1.25rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.3;
@@ -1424,20 +1748,29 @@
 
     .now-card p {
       margin: 0;
-      color: rgba(23, 21, 15, 0.78);
+      color: var(--muted);
       font-size: 12px;
-      line-height: 1.7;
+      line-height: 1.75;
+    }
+
+    .now-card__spectrum {
+      height: 5px;
+      margin-top: 16px;
+      border-radius: 999px;
+      background: var(--spectrum);
+      opacity: 0.9;
+      box-shadow: 0 0 18px rgba(135, 155, 255, 0.32);
     }
 
     .now-card__foot {
-      margin-top: 14px;
+      margin-top: 12px;
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      color: rgba(23, 21, 15, 0.65);
+      color: var(--muted);
       font-family: var(--font-mono);
       font-size: 9px;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       line-height: 1.3;
     }
 
@@ -1460,7 +1793,8 @@
       margin: 0 0 15px;
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.9;
+      line-height: 1.95;
+      text-wrap: pretty;
     }
 
     .facts {
@@ -1474,32 +1808,41 @@
       display: grid;
       grid-template-columns: 78px minmax(0, 1fr);
       gap: 16px;
-      padding: 13px 0;
+      padding: 14px 0;
       border-bottom: 1px solid var(--line);
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .facts__k {
       padding-top: 3px;
-      color: var(--accent-text);
       font-family: var(--font-mono);
       font-size: 9.5px;
       letter-spacing: 0.1em;
       line-height: 1.4;
     }
 
+    .facts__k--cyan { color: var(--cyan-ink); }
+    .facts__k--violet { color: var(--violet-ink); }
+    .facts__k--magenta { color: var(--magenta-ink); }
+
     .facts__v {
-      color: var(--ink);
+      color: var(--ink-soft);
     }
 
     /* =========================================================
        02 / WORKS
        ========================================================= */
     .works {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.015);
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    html[data-theme="light"] .works {
+      background: rgba(255, 255, 255, 0.20);
     }
 
     .works__intro {
@@ -1516,22 +1859,21 @@
       margin: 0;
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: clamp(2.5rem, 4.4vw, 4rem);
+      font-size: clamp(2.5rem, 4.2vw, 3.8rem);
       font-weight: 700;
       letter-spacing: -0.045em;
-      line-height: 1.06;
+      line-height: 1.08;
       text-wrap: balance;
     }
 
-    .works__star {
+    .works__spark {
       position: absolute;
-      top: -0.3em;
-      right: -0.5em;
-      color: var(--accent);
-      font-family: Georgia, serif;
-      font-size: 0.85em;
-      line-height: 1;
+      top: -0.32em;
+      right: -0.55em;
+      width: 0.72em;
+      height: 0.72em;
       transform: rotate(12deg);
+      animation: twinkle 4s ease-in-out infinite;
     }
 
     .works__intro > p {
@@ -1539,7 +1881,7 @@
       margin: 0 0 6px;
       color: var(--muted);
       font-size: 13.5px;
-      line-height: 1.75;
+      line-height: 1.8;
       text-align: right;
     }
 
@@ -1550,53 +1892,56 @@
     }
 
     .project {
+      display: flex;
+      flex-direction: column;
       position: relative;
       overflow: hidden;
-      background: var(--paper);
-      border: 1.5px solid var(--ink);
-      border-radius: 22px;
-      transition: transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1),
-        box-shadow 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      background: var(--glass);
+      box-shadow:
+        0 24px 60px -32px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 var(--glass-highlight);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
     .project:hover {
-      transform: translate(-4px, -4px);
-      box-shadow: 7px 7px 0 var(--ink);
+      transform: translateY(-6px);
+      border-color: var(--line-strong);
+      box-shadow:
+        0 34px 74px -30px rgba(0, 0, 0, 0.72),
+        0 0 48px var(--project-hover-glow),
+        inset 0 1px 0 var(--glass-highlight);
+    }
+
+    .project.rim:hover::before {
+      opacity: 1;
     }
 
     .project--wide {
       grid-column: 1 / -1;
-    }
-
-    .project__link {
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .project--wide .project__link {
       flex-direction: row;
-    }
-
-    .project__link:focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: -5px;
-      border-radius: 18px;
     }
 
     .project__art {
       position: relative;
       flex: none;
-      height: 260px;
+      height: 236px;
       overflow: hidden;
     }
 
+    .project:not(.project--wide) .project__art {
+      height: 236px;
+    }
+
     .project--wide .project__art {
-      flex: 0 0 52%;
+      flex: 0 0 54%;
+      width: 54%;
       height: auto;
-      min-height: 340px;
+      aspect-ratio: 640 / 380;
+      min-height: 0;
     }
 
     .project__body {
@@ -1609,7 +1954,7 @@
     }
 
     .project--wide .project__body {
-      padding: 32px 34px;
+      padding: 30px 34px;
       justify-content: center;
     }
 
@@ -1617,23 +1962,28 @@
       margin-bottom: 14px;
       display: flex;
       justify-content: space-between;
+      align-items: flex-start;
       gap: 12px;
       color: var(--muted);
       font-family: var(--font-mono);
-      font-size: 9.5px;
+      font-size: 9px;
       letter-spacing: 0.1em;
-      line-height: 1.3;
+      line-height: 1.4;
       text-transform: uppercase;
+    }
+
+    .project__meta-field {
+      text-align: right;
     }
 
     .project h3 {
       margin: 0 0 11px;
       color: var(--ink);
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 2.4vw, 2.15rem);
+      font-size: clamp(1.5rem, 2.2vw, 1.95rem);
       font-weight: 700;
       letter-spacing: -0.035em;
-      line-height: 1.05;
+      line-height: 1.15;
     }
 
     .project__desc {
@@ -1641,7 +1991,8 @@
       margin: 0 0 22px;
       color: var(--muted);
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 1.85;
+      text-wrap: pretty;
     }
 
     .project__foot {
@@ -1663,11 +2014,10 @@
 
     .tags li {
       padding: 5px 9px;
-      border: 1px solid var(--line);
+      border: 1px solid var(--chip-border);
       border-radius: 999px;
-      background: transparent;
-      background: color-mix(in srgb, var(--surface) 55%, transparent);
-      color: var(--ink);
+      background: var(--chip-bg);
+      color: var(--ink-soft);
       font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.02em;
@@ -1675,382 +2025,58 @@
       white-space: nowrap;
     }
 
-    .project__arrow {
-      flex: none;
-      width: 40px;
-      height: 40px;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid var(--ink);
-      border-radius: 50%;
-      color: var(--ink);
-      font-family: var(--font-mono);
-      font-size: 16px;
-      line-height: 1;
-      transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
-    }
-
-    .project:hover .project__arrow {
-      background: var(--ink);
-      color: var(--paper);
-      transform: translate(2px, -2px);
-    }
-
-    /* 作品缩略图：全部用 CSS + SVG 绘制，方便替换成真实截图 */
+    /* 项目画面的光学插画 */
     .art {
+      --art-stars:
+        radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.65) 0 0.7px, transparent 1.1px),
+        radial-gradient(circle at 72% 36%, rgba(153, 231, 255, 0.55) 0 0.7px, transparent 1.1px),
+        radial-gradient(circle at 42% 78%, rgba(255, 190, 240, 0.45) 0 0.7px, transparent 1.1px);
       position: absolute;
       inset: 0;
       overflow: hidden;
+      background-color: #050817;
+      background-image: var(--art-stars), var(--art-glow);
+      background-repeat: repeat, repeat, repeat, no-repeat;
+      background-size: 170px 170px, 230px 230px, 290px 290px, 100% 100%;
+      box-shadow: inset 0 0 80px rgba(2, 5, 16, 0.55);
     }
 
-    .art__caption {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      z-index: 2;
-      color: rgba(253, 248, 239, 0.76);
-      font-family: var(--font-mono);
-      font-size: 7.5px;
-      letter-spacing: 0.12em;
-      line-height: 1.4;
-      text-align: right;
-    }
-
-    /* 作品一：Meme Museum */
-    .art--museum {
-      display: grid;
-      place-items: center;
-      background-color: var(--cobalt);
-      background-image: radial-gradient(rgba(253, 248, 239, 0.2) 1.2px, transparent 1.2px);
-      background-size: 13px 13px;
-    }
-
-    .art__word {
-      position: absolute;
-      top: -28px;
-      left: 12px;
-      color: transparent;
-      font-family: Georgia, "Noto Serif SC", serif;
-      font-size: clamp(7rem, 12vw, 10rem);
-      font-style: italic;
-      font-weight: 700;
-      letter-spacing: -0.06em;
-      line-height: 1;
-      -webkit-text-stroke: 2px rgba(253, 248, 239, 0.36);
-      transform: rotate(-7deg);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .museum-tiles {
-      --tile-w: 92px;
+    .art svg {
       position: relative;
       z-index: 1;
-      display: grid;
-      grid-template-columns: repeat(2, var(--tile-w));
-      gap: 12px 14px;
-    }
-
-    .project--wide .museum-tiles {
-      --tile-w: 112px;
-      gap: 16px 20px;
-    }
-
-    .museum-tile {
-      position: relative;
-      aspect-ratio: 0.9;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid #17150f;
-      border-radius: 12px;
-      background: #fdf8ef;
-      color: #17150f;
-      box-shadow: 4px 4px 0 rgba(23, 21, 15, 0.45);
-      font-family: Georgia, "Noto Serif SC", serif;
-      font-size: clamp(1.45rem, 2.6vw, 2rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    .museum-tile small {
-      position: absolute;
-      top: 8px;
-      left: 9px;
-      font-family: var(--font-mono);
-      font-size: 7px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      opacity: 0.55;
-    }
-
-    .museum-tile:nth-child(1) { transform: rotate(-7deg); }
-    .museum-tile:nth-child(2) { background: var(--yellow); transform: rotate(5deg); }
-    .museum-tile:nth-child(3) { background: #ff7a5c; transform: rotate(4deg); }
-    .museum-tile:nth-child(4) { transform: rotate(-5deg); }
-
-    /* 作品二：Tab Tab */
-    .art--tabs {
-      background-color: #ff5b35;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(23, 21, 15, 0.08) 0,
-        rgba(23, 21, 15, 0.08) 1px,
-        transparent 1px,
-        transparent 16px
-      );
-    }
-
-    .art__kicker {
-      position: absolute;
-      top: 14px;
-      left: 16px;
-      z-index: 2;
-      color: #17150f;
-      font-family: var(--font-mono);
-      font-size: 7.5px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      line-height: 1.4;
-    }
-
-    .mini-window {
-      position: absolute;
-      overflow: hidden;
-      border: 1.5px solid #17150f;
-      border-radius: 12px;
-      background: #fdf8ef;
-      box-shadow: 5px 5px 0 #17150f;
-    }
-
-    .mini-window--back {
-      top: 23%;
-      left: 10%;
-      width: 57%;
-      height: 57%;
-      transform: rotate(-6deg);
-    }
-
-    .mini-window--front {
-      right: 8%;
-      bottom: 10%;
-      width: 62%;
-      height: 58%;
-      transform: rotate(4deg);
-    }
-
-    .mini-window__bar {
-      height: 24px;
-      padding: 0 8px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      background: var(--yellow);
-      border-bottom: 1.5px solid #17150f;
-    }
-
-    .mini-window--front .mini-window__bar {
-      background: var(--cobalt);
-    }
-
-    .mini-window__bar i {
-      display: block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #17150f;
-      opacity: 0.75;
-    }
-
-    .mini-window--front .mini-window__bar i {
-      background: #fdf8ef;
-      opacity: 0.95;
-    }
-
-    .mini-window__bar span {
-      margin-left: auto;
-      color: #17150f;
-      font-family: var(--font-mono);
-      font-size: 7px;
-      letter-spacing: 0.04em;
-      opacity: 0.7;
-      line-height: 1;
-    }
-
-    .mini-window__body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .mini-window__body strong {
-      color: #17150f;
-      font-family: var(--font-serif);
-      font-size: clamp(1.05rem, 1.9vw, 1.5rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1.05;
-    }
-
-    .mini-window__glyph {
-      width: 28px;
-      height: 28px;
-      display: grid;
-      place-items: center;
-      border: 1.5px solid #17150f;
-      border-radius: 50%;
-      color: #17150f;
-      font-family: Georgia, serif;
-      font-size: 17px;
-      font-weight: 700;
-      line-height: 1;
-      margin-top: 5px;
-    }
-
-    .mini-window__line {
-      display: block;
       width: 100%;
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(23, 21, 15, 0.19);
+      height: 100%;
+      transform-origin: center;
+      transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    .mini-window__line--short {
-      width: 46%;
+    .project:hover .art svg {
+      transform: scale(1.025);
     }
 
-    .mini-window__pill {
-      width: fit-content;
-      margin-top: 4px;
-      padding: 5px 8px;
-      border: 1px solid #17150f;
-      border-radius: 999px;
-      background: var(--yellow);
-      color: #17150f;
-      font-family: var(--font-mono);
-      font-size: 7px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      line-height: 1;
-      white-space: nowrap;
+    .art--reflect {
+      --art-glow: radial-gradient(ellipse at 70% 28%, rgba(99, 230, 255, 0.26), transparent 58%);
+      background-color: #050b24;
     }
 
-    .art--tabs .art-cursor {
-      position: absolute;
-      left: 45%;
-      bottom: 15%;
-      z-index: 3;
-      width: 32px;
-      height: 32px;
-      filter: drop-shadow(2px 2px 0 rgba(23, 21, 15, 0.3));
-      transform: rotate(-8deg);
+    .art--bands {
+      --art-glow: radial-gradient(ellipse at 30% 30%, rgba(255, 112, 217, 0.20), transparent 60%);
+      background-color: #0a0822;
     }
 
-    /* 作品三：Side Notes */
-    .art--notes {
-      display: grid;
-      place-items: center;
-      background-color: var(--mint);
-      background-image: radial-gradient(rgba(23, 21, 15, 0.13) 1.1px, transparent 1.1px);
-      background-size: 12px 12px;
+    .art--wavefront {
+      --art-glow: radial-gradient(ellipse at 32% 40%, rgba(99, 230, 255, 0.20), transparent 58%);
+      background-color: #041019;
     }
 
-    .note-sheet {
-      position: relative;
-      width: 57%;
-      min-width: 150px;
-      max-width: 220px;
-      padding: 25px 16px 16px;
-      color: #17150f;
-      background: #fdf8ef;
-      border: 1.5px solid #17150f;
-      border-radius: 4px 4px 10px 4px;
-      box-shadow: 5px 6px 0 rgba(23, 21, 15, 0.35);
-      transform: rotate(-4deg);
+    .art--align {
+      --art-glow: radial-gradient(ellipse at 42% 35%, rgba(110, 255, 226, 0.16), transparent 60%);
+      background-color: #04111a;
     }
 
-    .note-sheet::before {
-      content: "";
-      position: absolute;
-      top: -10px;
-      left: 50%;
-      width: 62px;
-      height: 20px;
-      border: 1px solid rgba(23, 21, 15, 0.3);
-      background: rgba(255, 211, 78, 0.86);
-      transform: translateX(-50%) rotate(-3deg);
-    }
-
-    .note-sheet__kicker {
-      display: block;
-      margin-bottom: 12px;
-      color: rgba(23, 21, 15, 0.55);
-      font-family: var(--font-mono);
-      font-size: 7px;
-      letter-spacing: 0.12em;
-      line-height: 1.4;
-    }
-
-    .note-sheet p {
-      margin: 0 0 13px;
-      font-family: var(--font-serif);
-      font-size: clamp(1.05rem, 2vw, 1.45rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-    }
-
-    .note-sheet__lines {
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .note-sheet__lines i {
-      display: block;
-      height: 1px;
-      background: rgba(23, 21, 15, 0.18);
-    }
-
-    .note-sheet__lines i:last-child {
-      width: 65%;
-    }
-
-    .note-sheet__foot {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: rgba(23, 21, 15, 0.55);
-      font-family: var(--font-mono);
-      font-size: 7px;
-      letter-spacing: 0.08em;
-      line-height: 1;
-    }
-
-    .note-star {
-      color: var(--cobalt);
-      font-family: Georgia, serif;
-      font-size: 25px;
-      font-weight: 700;
-      line-height: 0.5;
-    }
-
-    .art--notes .art__stamp {
-      position: absolute;
-      right: 12px;
-      bottom: 12px;
-      padding: 4px 8px;
-      border: 1px solid rgba(23, 21, 15, 0.35);
-      border-radius: 999px;
-      background: rgba(253, 248, 239, 0.45);
-      color: rgba(23, 21, 15, 0.65);
-      font-family: var(--font-mono);
-      font-size: 7px;
-      letter-spacing: 0.1em;
-      line-height: 1.2;
-      transform: rotate(3deg);
+    .art--aperture {
+      --art-glow: radial-gradient(ellipse at 43% 52%, rgba(255, 209, 122, 0.22), transparent 55%);
+      background-color: #060b23;
     }
 
     /* =========================================================
@@ -2063,27 +2089,44 @@
       display: flex;
       flex-direction: column;
       padding-bottom: 0;
-      background: var(--contact-bg);
       color: var(--contact-fg);
+      background-color: var(--contact-bg);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 72% 36%, rgba(156, 236, 255, 0.45) 0 0.8px, transparent 1.2px),
+        radial-gradient(circle at 42% 78%, rgba(255, 190, 240, 0.38) 0 0.8px, transparent 1.2px),
+        radial-gradient(ellipse at 84% 18%, rgba(126, 112, 255, 0.34), transparent 36%),
+        radial-gradient(ellipse at 12% 88%, rgba(255, 112, 217, 0.20), transparent 34%),
+        radial-gradient(ellipse at 60% 100%, rgba(99, 230, 255, 0.12), transparent 40%),
+        linear-gradient(160deg, #050716 0%, #080a1f 50%, #050817 100%);
+      background-repeat: repeat, repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+      background-size: 190px 190px, 250px 250px, 310px 310px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+      border-top: 1px solid var(--line);
+      --rainbow-border: var(--contact-rainbow);
+    }
+
+    .contact::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 1px;
+      background: var(--spectrum-line);
+      opacity: 0.65;
     }
 
     .contact__star {
       position: absolute;
       top: 22px;
       right: clamp(22px, 4.2vw, 52px);
-      width: clamp(84px, 10vw, 130px);
+      width: clamp(84px, 10vw, 132px);
       height: auto;
       color: var(--contact-accent);
       opacity: 0.9;
       pointer-events: none;
-      animation: spin 45s linear infinite;
-    }
-
-    .contact__star path {
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 16;
-      stroke-linecap: round;
+      animation: spin 46s linear infinite;
+      filter: drop-shadow(0 0 18px rgba(120, 180, 255, 0.25));
     }
 
     .contact .section-head__no {
@@ -2100,8 +2143,8 @@
 
     .contact__grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(230px, 0.85fr);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.15fr) minmax(250px, 0.85fr);
+      align-items: center;
       gap: clamp(36px, 6vw, 80px);
       margin-bottom: clamp(48px, 7vw, 76px);
     }
@@ -2113,12 +2156,18 @@
       font-size: clamp(2.9rem, 5.6vw, 5.2rem);
       font-weight: 700;
       letter-spacing: -0.05em;
-      line-height: 1.04;
+      line-height: 1.05;
       text-wrap: balance;
     }
 
     .contact__accent {
-      color: var(--contact-accent);
+      display: inline-block;
+      background: var(--contact-accent-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      padding-bottom: 0.04em;
     }
 
     .contact__text {
@@ -2127,6 +2176,7 @@
       color: var(--contact-muted);
       font-size: 14.5px;
       line-height: 1.85;
+      text-wrap: pretty;
     }
 
     .contact__actions {
@@ -2139,22 +2189,23 @@
     .btn--contact {
       border-color: var(--contact-fg);
       background: var(--contact-fg);
-      color: var(--contact-bg);
+      color: #061025;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
     }
 
     .btn--contact:hover {
       transform: translate(-2px, -2px);
-      box-shadow: 4px 4px 0 var(--contact-accent);
+      box-shadow: 0 18px 42px rgba(102, 128, 255, 0.32);
     }
 
     .btn--contact-ghost {
-      border-color: color-mix(in srgb, var(--contact-fg) 38%, transparent);
-      background: transparent;
+      border-color: rgba(243, 248, 255, 0.34);
+      background: rgba(255, 255, 255, 0.045);
       color: var(--contact-fg);
     }
 
     .btn--contact-ghost:hover {
-      background: color-mix(in srgb, var(--contact-fg) 9%, transparent);
+      background: rgba(255, 255, 255, 0.10);
       transform: translateY(-2px);
     }
 
@@ -2181,74 +2232,62 @@
       height: 6px;
       border-radius: 50%;
       background: var(--contact-accent);
+      box-shadow: 0 0 10px rgba(156, 236, 255, 0.6);
     }
 
-    .contact__side {
-      padding-top: 6px;
+    .signal-card {
+      padding: 25px 24px 20px;
+      border: 1px solid rgba(226, 240, 255, 0.17);
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at 80% 0%, rgba(99, 230, 255, 0.12), transparent 38%),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.025));
+      box-shadow:
+        0 26px 64px -28px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      backdrop-filter: blur(18px) saturate(130%);
     }
 
-    .contact__side-title {
-      margin: 0 0 14px;
+    .signal-card__label {
+      margin: 0 0 17px;
       color: var(--contact-muted);
       font-family: var(--font-mono);
       font-size: 9.5px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.13em;
       line-height: 1.5;
     }
 
-    .socials {
+    .signal-card__quote {
       margin: 0;
-      padding: 0;
-      list-style: none;
-      border-top: 1px solid var(--contact-line);
-    }
-
-    .socials li {
-      border-bottom: 1px solid var(--contact-line);
-    }
-
-    .socials a {
-      padding: 14px 2px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
       color: var(--contact-fg);
       font-family: var(--font-serif);
-      font-size: clamp(1.15rem, 1.8vw, 1.4rem);
+      font-size: clamp(1.16rem, 1.6vw, 1.38rem);
       font-weight: 600;
       letter-spacing: -0.02em;
-      line-height: 1.25;
-      text-decoration: none;
-      transition: padding-left 0.25s ease, color 0.25s ease;
+      line-height: 1.65;
+      text-wrap: pretty;
     }
 
-    .socials a span {
-      flex: none;
+    .signal-card__spectrum {
+      height: 4px;
+      margin-top: 22px;
+      border-radius: 999px;
+      background: var(--contact-accent-gradient);
+      opacity: 0.9;
+    }
+
+    .signal-card__foot {
+      margin: 12px 0 0;
+      color: var(--contact-muted);
       font-family: var(--font-mono);
-      font-size: 14px;
-      transition: transform 0.25s ease;
-    }
-
-    .socials a:hover {
-      padding-left: 10px;
-      color: var(--contact-accent);
-    }
-
-    .socials a:hover span {
-      transform: translate(2px, -2px);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      line-height: 1.4;
     }
 
     .contact :focus-visible {
       outline-color: var(--contact-accent);
-    }
-
-    .contact__side-note {
-      margin: 18px 0 0;
-      color: var(--contact-muted);
-      font-family: var(--font-serif);
-      font-size: 13px;
-      line-height: 1.6;
     }
 
     .site-footer {
@@ -2294,19 +2333,88 @@
       color: var(--contact-accent);
     }
 
-    /* 提示条 */
+    /* =========================================================
+       底部状态栏 / 访客计数 / 提示条
+       ========================================================= */
+    .statusbar {
+      position: relative;
+      z-index: 30;
+      flex: none;
+      height: 30px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--chrome-bar);
+      -webkit-backdrop-filter: blur(24px) saturate(140%);
+      backdrop-filter: blur(24px) saturate(140%);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.07em;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .statusbar__status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .statusbar__led {
+      flex: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(142, 255, 223, 0.12), 0 0 10px rgba(142, 255, 223, 0.55);
+    }
+
+    .statusbar__counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-left: auto;
+      flex: none;
+    }
+
+    .statusbar__counter::before {
+      content: "";
+      flex: none;
+      width: 6px;
+      height: 6px;
+      background: var(--spectrum);
+      clip-path: polygon(50% 0%, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0% 50%, 40% 40%);
+    }
+
+    .statusbar__counter strong {
+      color: var(--accent-text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .statusbar__sep {
+      color: var(--line-strong);
+    }
+
     .toast {
       position: absolute;
       left: 50%;
-      bottom: 24px;
-      z-index: 60;
+      bottom: 48px;
+      z-index: 80;
       max-width: calc(100% - 32px);
       padding: 10px 16px;
-      border: 1px solid color-mix(in srgb, var(--toast-fg) 34%, var(--toast-bg));
+      border: 1px solid var(--toast-border);
       border-radius: 999px;
       background: var(--toast-bg);
       color: var(--toast-fg);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35), 0 0 30px rgba(120, 140, 255, 0.12);
       font-size: 12.5px;
       line-height: 1.5;
       text-align: center;
@@ -2375,6 +2483,27 @@
       }
     }
 
+    @keyframes twinkle {
+      0%,
+      100% {
+        opacity: 0.7;
+        transform: scale(0.92) rotate(10deg);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.06) rotate(18deg);
+      }
+    }
+
+    @keyframes spectrum-pan {
+      from {
+        background-position: 0% 50%;
+      }
+      to {
+        background-position: 100% 50%;
+      }
+    }
+
     /* =========================================================
        响应式
        ========================================================= */
@@ -2396,18 +2525,18 @@
         font-size: clamp(3.8rem, 8.2vw, 6.5rem);
       }
 
-      .hero__scroll {
-        display: none;
-      }
-
       .hero__copy {
-        max-width: 700px;
+        max-width: 720px;
       }
 
       .hero__visual {
         justify-self: center;
-        width: min(100%, 330px);
-        margin-top: 4px;
+        width: min(100%, 342px);
+        margin-top: 8px;
+      }
+
+      .hero__scroll {
+        display: none;
       }
 
       .about__grid {
@@ -2422,6 +2551,10 @@
       .contact__grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 38px;
+      }
+
+      .signal-card {
+        max-width: 460px;
       }
     }
 
@@ -2440,15 +2573,15 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      .project--wide .project__link {
+      .project--wide {
         flex-direction: column;
       }
 
       .project--wide .project__art {
         flex-basis: auto;
         width: 100%;
-        height: 300px;
-        min-height: 300px;
+        height: auto;
+        aspect-ratio: 640 / 380;
       }
 
       .project--wide .project__body {
@@ -2482,7 +2615,7 @@
         width: 100%;
         height: calc(100vh - 16px);
         height: calc(100svh - 16px);
-        border-radius: 16px;
+        border-radius: 17px;
       }
 
       .tabbar {
@@ -2506,7 +2639,7 @@
         max-width: 225px;
         padding: 0 5px 0 8px;
         gap: 6px;
-        border-radius: 9px 9px 0 0;
+        border-radius: 10px 10px 0 0;
       }
 
       .tab__icon {
@@ -2565,6 +2698,25 @@
         height: 30px;
       }
 
+      .statusbar {
+        height: 26px;
+        padding: 0 10px;
+        gap: 6px;
+        font-size: 8.5px;
+        letter-spacing: 0.03em;
+      }
+
+      .statusbar__status {
+        display: none;
+      }
+
+      .statusbar__counter {
+        gap: 5px;
+        margin-left: 0;
+        width: 100%;
+        justify-content: flex-end;
+      }
+
       .site-header {
         height: 60px;
         padding: 0 16px;
@@ -2591,10 +2743,7 @@
       }
 
       .section {
-        padding-left: 20px;
-        padding-right: 20px;
-        padding-top: 58px;
-        padding-bottom: 64px;
+        padding: 58px 20px 64px;
       }
 
       .hero {
@@ -2618,7 +2767,7 @@
       .hero__lead {
         margin-top: 31px;
         font-size: 14px;
-        line-height: 1.8;
+        line-height: 1.85;
       }
 
       .hero__actions {
@@ -2644,28 +2793,26 @@
       }
 
       .hero__meta dd {
-        align-items: flex-start;
         font-size: 12px;
       }
 
       .hero__visual {
-        width: min(100%, 308px);
-        padding: 8px 12px 24px 18px;
+        width: min(100%, 324px);
+        padding: 8px 10px 26px 18px;
       }
 
-      .id-card {
+      .profile-card {
         padding: 16px 16px 15px;
-        border-radius: 22px;
-        box-shadow: 7px 8px 0 var(--ink);
+        border-radius: 24px;
       }
 
-      .id-card:hover {
-        box-shadow: 9px 11px 0 var(--ink);
+      .profile-card__bottom {
+        padding-left: 44px;
       }
 
       .spin-badge {
-        left: -14px;
-        bottom: -6px;
+        left: -10px;
+        bottom: -4px;
         width: 80px;
         height: 80px;
       }
@@ -2676,37 +2823,36 @@
       }
 
       .sticker--hi {
-        top: -14px;
+        top: -18px;
         right: 0;
+        padding: 6px 12px 7px;
         font-size: 18px;
       }
 
-      .sticker--star {
-        left: 0;
-        width: 38px;
-        height: 38px;
-      }
-
-      .sticker--star svg {
-        width: 19px;
-        height: 19px;
+      .about__break {
+        display: block;
       }
 
       .about__title {
-        font-size: clamp(2.5rem, 10.5vw, 3.4rem);
+        font-size: clamp(2.4rem, 10.5vw, 3.2rem);
       }
 
       .works__title {
         font-size: clamp(2.35rem, 10.2vw, 3.2rem);
       }
 
-      .project__art {
-        height: 240px;
+      .now-card {
+        max-width: 300px;
+        padding: 18px 18px 16px;
       }
 
-      .project--wide .project__art {
-        height: 250px;
-        min-height: 250px;
+      .facts li {
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .project:not(.project--wide) .project__art {
+        height: 220px;
       }
 
       .project__body,
@@ -2718,41 +2864,8 @@
         font-size: 12.5px;
       }
 
-      .museum-tiles {
-        --tile-w: 82px;
-        gap: 10px 12px;
-      }
-
-      .project--wide .museum-tiles {
-        --tile-w: 92px;
-        gap: 12px 14px;
-      }
-
-      .museum-tile {
-        font-size: 1.45rem;
-      }
-
-      .art__word {
-        top: -22px;
-        left: 8px;
-        font-size: clamp(6rem, 26vw, 8rem);
-      }
-
-      .art__caption {
-        top: 12px;
-        right: 12px;
-        font-size: 6.5px;
-      }
-
-      .art__kicker {
-        top: 12px;
-        left: 12px;
-        font-size: 7px;
-      }
-
-      .note-sheet {
-        width: 55%;
-        max-width: 190px;
+      .project__meta {
+        font-size: 8.5px;
       }
 
       .contact h2 {
@@ -2770,8 +2883,8 @@
         width: 72px;
       }
 
-      .socials a {
-        padding: 13px 2px;
+      .signal-card {
+        padding: 21px 20px 17px;
       }
 
       .site-footer {
@@ -2787,47 +2900,31 @@
       }
 
       .toast {
-        bottom: 16px;
+        bottom: 42px;
         padding: 9px 14px;
         font-size: 12px;
       }
     }
 
     @media (max-width: 520px) {
-      .facts li {
-        grid-template-columns: 64px minmax(0, 1fr);
-        gap: 12px;
-      }
-
-      .now-card {
-        max-width: 280px;
-      }
-
-      .art__caption {
+      .profile-card__no {
         display: none;
       }
 
-      .note-sheet {
-        width: 60%;
+      .hero__meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
-      .site-footer {
-        align-items: flex-start;
-      }
-    }
-
-    @media (max-width: 350px) {
-      .hero__lead {
-        font-size: 13px;
-        letter-spacing: 0;
+      .hero__meta > div:first-child {
+        grid-column: 1 / -1;
       }
 
-      .browser__chrome .addressbar__lock {
-        display: none;
+      .project__meta-field {
+        max-width: 56%;
       }
 
-      .addressbar {
-        padding-left: 12px;
+      .signal-card__quote {
+        font-size: 1.16rem;
       }
     }
 
@@ -2844,14 +2941,6 @@
         padding-right: 4px;
       }
 
-      .hero__meta {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .hero__meta > div:first-child {
-        grid-column: 1 / -1;
-      }
-
       .hero__actions .btn {
         flex: 1 1 auto;
       }
@@ -2864,8 +2953,40 @@
         letter-spacing: 0.1em;
       }
 
-      .works__star {
+      .section-head__meta {
+        display: none;
+      }
+
+      .works__spark {
         right: -0.35em;
+      }
+
+      .statusbar__sep,
+      .statusbar__views {
+        display: none;
+      }
+
+      .statusbar__counter {
+        font-size: 8px;
+      }
+    }
+
+    @media (max-width: 350px) {
+      .hero__lead {
+        font-size: 13px;
+        letter-spacing: 0;
+      }
+
+      .about__grid {
+        gap: 30px;
+      }
+
+      .browser__chrome .addressbar__lock {
+        display: none;
+      }
+
+      .addressbar {
+        padding-left: 12px;
       }
     }
 
@@ -2891,15 +3012,20 @@
         animation: none !important;
       }
 
+      .hero__name {
+        animation: none !important;
+      }
+
       .hero__underline path {
         animation: none !important;
         stroke-dashoffset: 0 !important;
       }
 
-      .mascot__rays,
+      .eyebrow__dot::after,
+      .hero__scroll-icon,
       .spin-badge svg,
-      .contact__star,
-      .hero__scroll-icon {
+      .works__spark,
+      .contact__star {
         animation: none !important;
       }
     }
@@ -2907,12 +3033,16 @@
 </head>
 
 <body>
-  <!-- 窗外布景 -->
+  <!-- 外景：星云与星点 -->
   <div class="scene" aria-hidden="true">
-    <span class="scene__shape scene__shape--blue"></span>
-    <span class="scene__shape scene__shape--ring"></span>
-    <span class="scene__shape scene__shape--orange"></span>
-    <span class="scene__shape scene__shape--dots"></span>
+    <span class="scene__nebula scene__nebula--a"></span>
+    <span class="scene__nebula scene__nebula--b"></span>
+    <span class="scene__nebula scene__nebula--c"></span>
+    <span class="scene__halo"></span>
+    <span class="scene__beam"></span>
+    <canvas class="starfield" id="starfield"></canvas>
+    <span class="scene__orbit scene__orbit--a"></span>
+    <span class="scene__orbit scene__orbit--b"></span>
   </div>
 
   <!-- 浏览器窗口 -->
@@ -2927,15 +3057,15 @@
 
         <div class="tab">
           <span class="tab__icon" aria-hidden="true">TM</span>
-          <span class="tab__title">TangMeme — 个人主页</span>
+          <span class="tab__title">TangMeme · 光学工程师</span>
           <button class="tab__close" type="button" aria-label="关闭标签页" title="标签页先不关"
-            data-toast="标签页先不关，再逛一会儿吧。">×</button>
+            data-toast="标签页先不关，这片星空还没看完。">×</button>
         </div>
 
         <button class="newtab" type="button" aria-label="新建标签页" title="新建标签页"
-          data-toast="一个标签页就够啦，这里还有不少东西没逛完。">+</button>
+          data-toast="一个标签页就够啦，星光还在里面。">+</button>
 
-        <span class="chrome-caption" aria-hidden="true">a small corner of the internet</span>
+        <span class="chrome-caption" aria-hidden="true">a small observatory on the internet</span>
       </div>
 
       <div class="toolbar">
@@ -2976,7 +3106,7 @@
           </button>
         </div>
 
-        <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="切换到深色模式" title="切换到深色模式" aria-pressed="false">
+        <button class="icon-btn theme-toggle" type="button" id="themeToggle" aria-label="切换到浅色模式" title="切换到浅色模式" aria-pressed="true">
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
             <path d="M20.2 14.2A8.4 8.4 0 0 1 9.8 3.8a8.4 8.4 0 1 0 10.4 10.4Z"/>
           </svg>
@@ -2988,7 +3118,7 @@
       </div>
     </div>
 
-    <!-- 窗口里的网站内容 -->
+    <!-- 窗口里的网页 -->
     <div class="viewport" id="viewport" tabindex="0">
       <a class="skip-link" href="#main">跳到主要内容</a>
 
@@ -3006,40 +3136,50 @@
         </nav>
 
         <div class="header-actions">
-          <span class="status"><span class="status__dot" aria-hidden="true"></span>在线</span>
+          <span class="status"><span class="status__dot" aria-hidden="true"></span>追光中</span>
           <button class="header-cta" type="button" data-goto="contact">打个招呼 <span aria-hidden="true">↗</span></button>
         </div>
       </header>
 
       <main id="main" tabindex="-1">
         <!-- =====================================================
-             首页 / HERO
+             HERO
              ===================================================== -->
         <section class="section hero" id="home" aria-labelledby="hero-title">
           <div class="hero__copy">
             <p class="eyebrow reveal" style="--d: 0.05s">
               <span class="eyebrow__dot" aria-hidden="true"></span>
-              HELLO, WORLD · 2026
+              OPTICAL ENGINEER · LIGHT CHASER
             </p>
 
             <p class="hero__hi reveal" style="--d: 0.12s">你好，我是</p>
 
             <h1 class="hero__title reveal" id="hero-title" style="--d: 0.18s">
-              TangMeme<span class="hero__period">.</span>
+              <span class="hero__name">TangMeme</span><span class="hero__period">.</span>
               <svg class="hero__underline" viewBox="0 0 620 30" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <defs>
+                  <linearGradient id="hero-line-gradient" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#63e6ff"/>
+                    <stop offset=".24" stop-color="#7f9dff"/>
+                    <stop offset=".45" stop-color="#b18cff"/>
+                    <stop offset=".66" stop-color="#ff7ad9"/>
+                    <stop offset=".84" stop-color="#ffb07a"/>
+                    <stop offset="1" stop-color="#ffd77a"/>
+                  </linearGradient>
+                </defs>
                 <path pathLength="1" d="M8 20 C 120 6 240 26 360 15 C 460 6 540 20 612 11"/>
               </svg>
             </h1>
 
             <p class="hero__lead reveal" style="--d: 0.26s">
-              一个爱折腾的设计师 &amp; 开发者。<br>
-              把奇奇怪怪的想法做成好玩的网页，<br>
-              也在互联网的角落里，收集<span class="nowrap">会心一笑的瞬间。</span>
+              光学工程师，<span class="hl">追光的人</span>。<br>
+              光学工程博士，主要从事光学系统设计和装调工作。<br>
+              喜欢把一束光从图纸里请出来，让它在真实世界里落到该落的地方。
             </p>
 
             <div class="hero__actions reveal" style="--d: 0.34s">
-              <a class="btn btn--solid" href="#works" data-goto="works">
-                看看我的作品 <span class="btn__arrow" aria-hidden="true">↗</span>
+              <a class="btn btn--primary" href="#works" data-goto="works">
+                看看我的方向 <span class="btn__arrow" aria-hidden="true">↗</span>
               </a>
               <a class="btn btn--ghost" href="#about" data-goto="about">先认识一下</a>
             </div>
@@ -3047,125 +3187,199 @@
             <dl class="hero__meta reveal" style="--d: 0.42s">
               <div>
                 <dt>IDENTITY</dt>
-                <dd>设计师 / 开发者</dd>
+                <dd>光学工程师 / 追光的人</dd>
               </div>
               <div>
-                <dt>BASED IN</dt>
-                <dd>互联网某处</dd>
+                <dt>FOCUS</dt>
+                <dd>光学系统设计 / 装调</dd>
               </div>
               <div>
-                <dt>STATUS</dt>
-                <dd><span class="meta-dot" aria-hidden="true"></span>开放合作</dd>
+                <dt>DEGREE</dt>
+                <dd>光学工程博士</dd>
               </div>
             </dl>
 
-            <a class="hero__scroll" href="#about" data-goto="about" aria-label="继续往下逛，前往关于">
-              <span>继续往下逛</span>
+            <a class="hero__scroll" href="#about" data-goto="about" aria-label="顺着光往下走，前往关于">
+              <span>顺着光往下走</span>
               <span class="hero__scroll-icon" aria-hidden="true">↓</span>
             </a>
           </div>
 
-          <div class="hero__visual reveal" style="--d: 0.25s" role="group" aria-label="TangMeme 的资料卡">
-            <div class="id-card">
-              <div class="id-card__top">
-                <span>PROFILE CARD</span>
-                <span class="id-card__online"><span aria-hidden="true"></span>ONLINE</span>
+          <div class="hero__visual reveal" style="--d: 0.25s" role="group" aria-label="TangMeme 的光学档案卡">
+            <div class="profile-card rim">
+              <div class="profile-card__top">
+                <span>OPTICAL PROFILE</span>
+                <span class="profile-card__online"><span aria-hidden="true"></span>IN FOCUS</span>
               </div>
 
-              <div class="id-card__art" aria-hidden="true">
-                <svg class="mascot" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
-                  <g class="mascot__rays">
-                    <g transform="rotate(0 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(30 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(60 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(90 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(120 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(150 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(180 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(210 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(240 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(270 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(300 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ffd34e" stroke="#17150f" stroke-width="3"/></g>
-                    <g transform="rotate(330 160 160)"><rect x="151" y="21" width="18" height="46" rx="9" fill="#ff7a5c" stroke="#17150f" stroke-width="3"/></g>
+              <div class="profile-card__art" aria-hidden="true">
+                <svg class="prism-art" viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="pc-prism" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#e9fbff" stop-opacity=".5"/>
+                      <stop offset=".45" stop-color="#9cecff" stop-opacity=".2"/>
+                      <stop offset=".75" stop-color="#b18cff" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#ff7ad9" stop-opacity=".28"/>
+                    </linearGradient>
+                    <linearGradient id="pc-edge" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                      <stop offset=".5" stop-color="#9cecff" stop-opacity=".7"/>
+                      <stop offset="1" stop-color="#ffb3e9" stop-opacity=".65"/>
+                    </linearGradient>
+                    <linearGradient id="pc-beam" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#fff4c9"/>
+                      <stop offset=".55" stop-color="#ffffff"/>
+                      <stop offset="1" stop-color="#9cecff"/>
+                    </linearGradient>
+                    <linearGradient id="pc-facet" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#ffffff" stop-opacity=".25"/>
+                      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="pc-core" cx=".5" cy=".45" r=".6">
+                      <stop offset="0" stop-color="#9cecff" stop-opacity=".28"/>
+                      <stop offset="1" stop-color="#060b22" stop-opacity="0"/>
+                    </radialGradient>
+                    <radialGradient id="pc-star">
+                      <stop offset="0" stop-color="#ffffff"/>
+                      <stop offset=".3" stop-color="#ffe6a6" stop-opacity=".9"/>
+                      <stop offset="1" stop-color="#ffd77a" stop-opacity="0"/>
+                    </radialGradient>
+                    <clipPath id="pc-clip">
+                      <path d="M160 66 L234 218 H86 Z"/>
+                    </clipPath>
+                  </defs>
+
+                  <circle cx="160" cy="160" r="128" fill="url(#pc-core)"/>
+                  <g fill="none">
+                    <ellipse cx="160" cy="150" rx="136" ry="52" stroke="#c7e6ff" stroke-opacity=".12" stroke-dasharray="3 9" transform="rotate(-24 160 150)"/>
+                    <ellipse cx="160" cy="150" rx="112" ry="40" stroke="#ffd9f3" stroke-opacity=".10" transform="rotate(18 160 150)"/>
+                    <circle cx="160" cy="160" r="112" stroke="#a8cfff" stroke-opacity=".08"/>
                   </g>
 
-                  <circle cx="160" cy="160" r="96" fill="#fdf8ef" stroke="#17150f" stroke-width="4"/>
-                  <ellipse cx="124" cy="148" rx="10" ry="14" fill="#17150f"/>
-                  <ellipse cx="196" cy="148" rx="10" ry="14" fill="#17150f"/>
-                  <circle cx="127" cy="143" r="3" fill="#fdf8ef"/>
-                  <circle cx="199" cy="143" r="3" fill="#fdf8ef"/>
-                  <ellipse cx="93" cy="182" rx="14" ry="8" fill="#ff5b35" opacity="0.86"/>
-                  <ellipse cx="227" cy="182" rx="14" ry="8" fill="#ff5b35" opacity="0.86"/>
-                  <path d="M120 178 Q160 220 200 178" fill="none" stroke="#17150f" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M283 50l5.5 12.5L301 68l-12.5 5.5L283 86l-5.5-12.5L265 68l12.5-5.5Z" fill="#fdf8ef" stroke="#17150f" stroke-width="3" stroke-linejoin="round"/>
-                  <path d="M46 250h20M56 240v20" stroke="#fdf8ef" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M160 66 L234 218 H86 Z" fill="url(#pc-prism)" stroke="url(#pc-edge)" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M160 66 L160 218 H86 Z" fill="url(#pc-facet)" opacity=".9"/>
+
+                  <g clip-path="url(#pc-clip)" fill="none" stroke-linecap="round">
+                    <path d="M160 66 L190 155 L234 218" stroke="#ffffff" stroke-opacity=".16" stroke-width="1.2"/>
+                    <path d="M128 138 L196 160" stroke="#ffffff" stroke-opacity=".15" stroke-width="1"/>
+                    <path d="M142 190 L170 84" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/>
+                    <path d="M36 98 L130 138" stroke="#7eeaff" stroke-opacity=".22" stroke-width="9"/>
+                    <path d="M36 98 L130 138 L196 160" stroke="url(#pc-beam)" stroke-width="2.4"/>
+                  </g>
+
+                  <circle cx="34" cy="97" r="22" fill="url(#pc-star)"/>
+                  <path d="M34 82l3.1 9.9 9.9 3.1-9.9 3.1L34 108l-3.1-9.9L21 95l9.9-3.1z" fill="#fff7dc"/>
+
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M196 160 L306 92" stroke="#63e6ff" stroke-width="2.6"/>
+                    <path d="M196 160 L312 116" stroke="#7f9dff" stroke-width="2.6"/>
+                    <path d="M196 160 L312 140" stroke="#b18cff" stroke-width="2.6"/>
+                    <path d="M196 160 L306 164" stroke="#ff7ad9" stroke-width="2.6"/>
+                    <path d="M196 160 L298 188" stroke="#ff9a86" stroke-width="2.6"/>
+                    <path d="M196 160 L286 212" stroke="#ffd77a" stroke-width="2.6"/>
+                    <path d="M196 160 L312 140" stroke="#b18cff" stroke-opacity=".10" stroke-width="10"/>
+                    <path d="M196 160 L298 188" stroke="#ff9a86" stroke-opacity=".10" stroke-width="10"/>
+                  </g>
+
+                  <g>
+                    <circle cx="306" cy="92" r="2.4" fill="#63e6ff"/>
+                    <circle cx="312" cy="116" r="2.4" fill="#7f9dff"/>
+                    <circle cx="312" cy="140" r="2.6" fill="#b18cff"/>
+                    <circle cx="306" cy="164" r="2.6" fill="#ff7ad9"/>
+                    <circle cx="298" cy="188" r="2.4" fill="#ff9a86"/>
+                    <circle cx="286" cy="212" r="2.6" fill="#ffd77a"/>
+                  </g>
+
+                  <path d="M158 69 L96 207" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.4" stroke-linecap="round"/>
+                  <path d="M207 192 L226 214" stroke="#ffffff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>
+
+                  <g fill="none">
+                    <circle cx="76" cy="56" r="18" fill="#9cecff" fill-opacity=".07" stroke="#d5f4ff" stroke-opacity=".35"/>
+                    <circle cx="274" cy="54" r="11" fill="#ffd9f7" fill-opacity=".08" stroke="#ffe2fb" stroke-opacity=".35"/>
+                    <circle cx="278" cy="236" r="22" fill="#b9a6ff" fill-opacity=".06" stroke="#e5dcff" stroke-opacity=".28"/>
+                    <path d="M65 43a18 18 0 0 1 22-4" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>
+                    <path d="M270 240a22 22 0 0 0 18-6" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.2" stroke-linecap="round"/>
+                  </g>
+
+                  <g fill="#ffffff">
+                    <path d="M262 84l2.6 8.2 8.2 2.6-8.2 2.6-2.6 8.2-2.6-8.2-8.2-2.6 8.2-2.6z" fill-opacity=".9"/>
+                    <path d="M64 200l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill-opacity=".65"/>
+                    <path d="M280 152l1.8 5.6 5.6 1.8-5.6 1.8-1.8 5.6-1.8-5.6-5.6-1.8 5.6-1.8z" fill-opacity=".65"/>
+                  </g>
                 </svg>
               </div>
 
-              <div class="id-card__bottom">
-                <div class="id-card__who">
+              <div class="profile-card__bottom">
+                <div class="profile-card__who">
                   <strong>TangMeme</strong>
-                  <span class="id-card__role">独立创作者 · 互联网居民</span>
+                  <span class="profile-card__role">光学工程师 · 追光的人</span>
                 </div>
-                <span class="id-card__no">NO. 001</span>
+                <span class="profile-card__no">NO. 001</span>
               </div>
             </div>
 
             <div class="spin-badge" aria-hidden="true">
               <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
                 <defs>
-                  <path id="badgeCircle" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/>
+                  <path id="chaserCircle" d="M60,60 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/>
                 </defs>
                 <text>
-                  <textPath href="#badgeCircle" startOffset="0">OPEN FOR GOOD IDEAS · SAY HI · </textPath>
+                  <textPath href="#chaserCircle" startOffset="0">LIGHT CHASER · KEEP LOOKING · </textPath>
                 </text>
-                <path d="M60 49.5l3.6 7.4 8.1 1.2-5.85 5.7 1.38 8.05L60 68l-7.23 3.85 1.38-8.05-5.85-5.7 8.1-1.2z" fill="#17150f"/>
+                <path d="M60 47l3.8 8.2 8.8 1.3-6.3 6.2 1.5 8.7L60 67.2l-7.8 4.2 1.5-8.7-6.3-6.2 8.8-1.3z" fill="#ffe3a2"/>
               </svg>
             </div>
 
-            <span class="sticker sticker--hi" aria-hidden="true">hi!</span>
-            <span class="sticker sticker--star" aria-hidden="true">
-              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1 6.3 20.2l1.2-6.3L2.8 9.5l6.4-.8z" fill="#17150f"/>
-              </svg>
-            </span>
+            <span class="sticker--hi" aria-hidden="true">hi!</span>
           </div>
         </section>
 
-        <!-- 滚动字幕 -->
+        <!-- 滚动光谱带 -->
         <div class="marquee" aria-hidden="true">
           <div class="marquee__track">
             <div class="marquee__group">
-              <span class="marquee__item">WEB DESIGN</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">写点代码</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">保持好奇</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">SIDE PROJECTS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">GOOD COFFEE</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">MEMES</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">HTML / CSS / JS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">WEB DESIGN</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">写点代码</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">保持好奇</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">SIDE PROJECTS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">GOOD COFFEE</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">MEMES</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">HTML / CSS / JS</span><span class="marquee__dot">✦</span>
+              <span class="marquee__item">OPTICAL DESIGN</span><span class="marquee__dot"></span>
+              <span class="marquee__item">离轴反射</span><span class="marquee__dot"></span>
+              <span class="marquee__item">WAVEFRONT SENSING</span><span class="marquee__dot"></span>
+              <span class="marquee__item">波前探测</span><span class="marquee__dot"></span>
+              <span class="marquee__item">ALIGNMENT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">装调</span><span class="marquee__dot"></span>
+              <span class="marquee__item">SYNTHETIC APERTURE</span><span class="marquee__dot"></span>
+              <span class="marquee__item">拼接口径</span><span class="marquee__dot"></span>
+              <span class="marquee__item">VISIBLE → INFRARED</span><span class="marquee__dot"></span>
+              <span class="marquee__item">CHASING LIGHT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">OPTICAL DESIGN</span><span class="marquee__dot"></span>
+              <span class="marquee__item">离轴反射</span><span class="marquee__dot"></span>
+              <span class="marquee__item">WAVEFRONT SENSING</span><span class="marquee__dot"></span>
+              <span class="marquee__item">波前探测</span><span class="marquee__dot"></span>
+              <span class="marquee__item">ALIGNMENT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">装调</span><span class="marquee__dot"></span>
+              <span class="marquee__item">SYNTHETIC APERTURE</span><span class="marquee__dot"></span>
+              <span class="marquee__item">拼接口径</span><span class="marquee__dot"></span>
+              <span class="marquee__item">VISIBLE → INFRARED</span><span class="marquee__dot"></span>
+              <span class="marquee__item">CHASING LIGHT</span><span class="marquee__dot"></span>
             </div>
             <div class="marquee__group">
-              <span class="marquee__item">WEB DESIGN</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">写点代码</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">保持好奇</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">SIDE PROJECTS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">GOOD COFFEE</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">MEMES</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">HTML / CSS / JS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">WEB DESIGN</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">写点代码</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">保持好奇</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">SIDE PROJECTS</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">GOOD COFFEE</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">MEMES</span><span class="marquee__dot">✦</span>
-              <span class="marquee__item">HTML / CSS / JS</span><span class="marquee__dot">✦</span>
+              <span class="marquee__item">OPTICAL DESIGN</span><span class="marquee__dot"></span>
+              <span class="marquee__item">离轴反射</span><span class="marquee__dot"></span>
+              <span class="marquee__item">WAVEFRONT SENSING</span><span class="marquee__dot"></span>
+              <span class="marquee__item">波前探测</span><span class="marquee__dot"></span>
+              <span class="marquee__item">ALIGNMENT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">装调</span><span class="marquee__dot"></span>
+              <span class="marquee__item">SYNTHETIC APERTURE</span><span class="marquee__dot"></span>
+              <span class="marquee__item">拼接口径</span><span class="marquee__dot"></span>
+              <span class="marquee__item">VISIBLE → INFRARED</span><span class="marquee__dot"></span>
+              <span class="marquee__item">CHASING LIGHT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">OPTICAL DESIGN</span><span class="marquee__dot"></span>
+              <span class="marquee__item">离轴反射</span><span class="marquee__dot"></span>
+              <span class="marquee__item">WAVEFRONT SENSING</span><span class="marquee__dot"></span>
+              <span class="marquee__item">波前探测</span><span class="marquee__dot"></span>
+              <span class="marquee__item">ALIGNMENT</span><span class="marquee__dot"></span>
+              <span class="marquee__item">装调</span><span class="marquee__dot"></span>
+              <span class="marquee__item">SYNTHETIC APERTURE</span><span class="marquee__dot"></span>
+              <span class="marquee__item">拼接口径</span><span class="marquee__dot"></span>
+              <span class="marquee__item">VISIBLE → INFRARED</span><span class="marquee__dot"></span>
+              <span class="marquee__item">CHASING LIGHT</span><span class="marquee__dot"></span>
             </div>
           </div>
         </div>
@@ -3182,39 +3396,44 @@
 
           <div class="about__grid">
             <div class="about__intro">
-              <h2 class="about__title" id="about-title">认真做点<br><span class="hl">好玩</span>的东西。</h2>
+              <h2 class="about__title" id="about-title">
+                把光路，<br>
+                <span class="spectrum-text">从图纸<br class="about__break">搬进现实。</span>
+              </h2>
 
-              <div class="now-card">
+              <aside class="now-card rim" aria-label="最近在追的光">
                 <div class="now-card__top">
-                  <span>NOW / 2026</span>
-                  <span>v1.0</span>
+                  <span>NOW / IN THE LAB</span>
+                  <span>2026</span>
                 </div>
-                <strong>正在搭建这个主页</strong>
-                <p>下一步：把脑子里那些奇怪的小实验，一个一个搬上来。</p>
+                <strong>追一束更好的光</strong>
+                <p>设计、装调、测量——也顺便把好奇心写进这个主页。</p>
+                <div class="now-card__spectrum" aria-hidden="true"></div>
                 <div class="now-card__foot">
-                  <span>TO BE CONTINUED</span>
-                  <span aria-hidden="true">→</span>
+                  <span>STAY CURIOUS</span>
+                  <span>v2.0</span>
                 </div>
-              </div>
+              </aside>
             </div>
 
             <div class="about__body">
-              <p class="about__statement">我是 TangMeme，一个在设计和代码之间来回横跳的人。</p>
-              <p>我喜欢好用、好看，还有点小脾气的东西。比起堆满功能，我更在意打开页面那一秒的感觉：嗯，有点意思。</p>
-              <p>这里会一直生长。现在它是 v1.0，以后可能会有博客、收藏夹、一些小工具，还有一堆我还没想好的怪点子。</p>
+              <p class="about__statement">我是 TangMeme，一名光学工程师，也是<span class="hl">追光的人</span>。</p>
+              <p>光学工程博士，主要从事光学系统设计和装调工作。离轴反射、可见光到红外、波前探测、拼接口径——这些听起来很硬核的词，是我每天的工作。</p>
+              <p>光在图纸里是一条线，到了实验室，就变成镜片、距离、角度和耐心。我喜欢这种把想象校准成现实的过程。</p>
+              <p>这个主页会继续生长，记录我正在追的光，也记录一些好玩的念头。</p>
 
-              <ul class="facts" aria-label="关于我的几个小事实">
+              <ul class="facts" aria-label="关于我的几个关键词">
                 <li>
-                  <span class="facts__k">LOVE</span>
-                  <span class="facts__v">好排版、冷笑话、旧唱片，和恰到好处的留白。</span>
+                  <span class="facts__k facts__k--cyan">FOCUS</span>
+                  <span class="facts__v">离轴反射式系统 · 可见光-红外系统 · 波前探测</span>
                 </li>
                 <li>
-                  <span class="facts__k">TOOLS</span>
-                  <span class="facts__v">Figma · HTML / CSS / JS · 一点点好奇心。</span>
+                  <span class="facts__k facts__k--violet">BUILD</span>
+                  <span class="facts__v">光学系统装调 · 精密测量 · 拼接口径</span>
                 </li>
                 <li>
-                  <span class="facts__k">OPEN TO</span>
-                  <span class="facts__v">有趣的项目、奇怪的灵感，以及真诚的闲聊。</span>
+                  <span class="facts__k facts__k--magenta">MOTTO</span>
+                  <span class="facts__v">追光的人，偶尔也抬头看星星。</span>
                 </li>
               </ul>
             </div>
@@ -3227,141 +3446,449 @@
         <section class="section works" id="works" aria-labelledby="works-title">
           <div class="section-head">
             <span class="section-head__no">02</span>
-            <span class="section-head__label">WORKS / 作品</span>
+            <span class="section-head__label">WORKS / 研究方向</span>
             <span class="section-head__line" aria-hidden="true"></span>
-            <button class="section-head__more" type="button" data-placeholder="全部作品页面">
-              全部作品 <span aria-hidden="true">↗</span>
-            </button>
+            <span class="section-head__meta">05 DIRECTIONS</span>
           </div>
 
           <div class="works__intro">
             <h2 class="works__title" id="works-title">
-              一些做过的，<br>和正在做的。
-              <span class="works__star" aria-hidden="true">*</span>
+              把光，<br><span class="spectrum-text">做成系统。</span>
+              <span class="spark works__spark" aria-hidden="true"></span>
             </h2>
-            <p>从一个小念头开始，慢慢做成能点开的东西。这里先放三张示例卡片，之后可以换成你的真实项目。</p>
+            <p>从一束光的路径，到一只更大的眼睛。</p>
           </div>
 
           <div class="works__grid">
-            <!-- 项目一（示例） -->
-            <article class="project project--wide">
-              <a class="project__link" href="#works" data-placeholder="Meme Museum 的项目链接" aria-label="查看项目 Meme Museum（链接占位）">
-                <div class="project__art">
-                  <div class="art art--museum" aria-hidden="true">
-                    <span class="art__word">HA!</span>
-                    <span class="art__caption">ONLINE EXHIBITION<br>EST. 2026</span>
-                    <div class="museum-tiles">
-                      <span class="museum-tile"><small>NO. 01</small>:)</span>
-                      <span class="museum-tile"><small>NO. 02</small>XD</span>
-                      <span class="museum-tile"><small>NO. 03</small>:P</span>
-                      <span class="museum-tile"><small>NO. 04</small>:3</span>
-                    </div>
-                  </div>
+            <!-- 01 -->
+            <article class="project rim">
+              <div class="project__art">
+                <div class="art art--reflect" aria-hidden="true">
+                  <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="p1-mirror" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#9cecff"/>
+                        <stop offset=".55" stop-color="#b18cff"/>
+                        <stop offset="1" stop-color="#ff7ad9"/>
+                      </linearGradient>
+                      <linearGradient id="p1-beam" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset=".6" stop-color="#bff5ff"/>
+                        <stop offset="1" stop-color="#ffd77a"/>
+                      </linearGradient>
+                      <radialGradient id="p1-star">
+                        <stop offset="0" stop-color="#fff7dc"/>
+                        <stop offset=".35" stop-color="#ffd77a" stop-opacity=".9"/>
+                        <stop offset="1" stop-color="#ffd77a" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="p1-focus">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset=".35" stop-color="#9cecff"/>
+                        <stop offset="1" stop-color="#63e6ff" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="238" cy="150" rx="182" ry="76" stroke="#aac8ff" stroke-opacity=".15" stroke-dasharray="3 10" transform="rotate(-10 238 150)"/>
+                      <ellipse cx="238" cy="150" rx="138" ry="56" stroke="#aac8ff" stroke-opacity=".1" transform="rotate(11 238 150)"/>
+                      <path d="M124 134 Q175 232 256 172" stroke="url(#p1-mirror)" stroke-opacity=".18" stroke-width="12"/>
+                      <path d="M124 134 Q175 232 256 172" stroke="url(#p1-mirror)" stroke-width="3.6"/>
+                      <path d="M131 141 Q175 221 247 175" stroke="#ffffff" stroke-opacity=".5" stroke-width="1"/>
+                      <path d="M268 44 Q318 61 323 106" stroke="url(#p1-mirror)" stroke-opacity=".18" stroke-width="10"/>
+                      <path d="M268 44 Q318 61 323 106" stroke="url(#p1-mirror)" stroke-width="3.2"/>
+                      <path d="M273 50 Q313 64 318 100" stroke="#ffffff" stroke-opacity=".5" stroke-width=".9"/>
+                      <path d="M64 72 L165 191 L294 83 L375 176" stroke="#7f9dff" stroke-opacity=".12" stroke-width="7"/>
+                      <path d="M64 72 L165 191 L294 83 L375 176" stroke="url(#p1-beam)" stroke-width="2.2"/>
+                      <path d="M72 48 L196 109" stroke="#63e6ff" stroke-opacity=".2" stroke-width="1" stroke-dasharray="1 8"/>
+                      <path d="M294 83 L375 176" stroke="#ffd77a" stroke-opacity=".45" stroke-width=".8" stroke-dasharray="2 7"/>
+                    </g>
+                    <circle cx="64" cy="72" r="18" fill="url(#p1-star)"/>
+                    <path d="M64 58l2.6 8.2 8.2 2.6-8.2 2.6L64 80l-2.6-8.6-8.2-2.6 8.2-2.6z" fill="#fff7dd"/>
+                    <circle cx="376" cy="176" r="24" fill="url(#p1-focus)"/>
+                    <path d="M376 164l3.2 8.8 8.8 3.2-8.8 3.2L376 188l-3.2-8.8-8.8-3.2 8.8-3.2z" fill="#ffffff"/>
+                    <g fill="#ffffff">
+                      <circle cx="233" cy="167" r="2.4" fill="#fff5cc"/>
+                      <circle cx="281" cy="119" r="1.6" fill="#9cecff"/>
+                      <circle cx="151" cy="72" r="1.2" opacity=".7"/>
+                      <circle cx="348" cy="107" r="1.3" fill="#ffb3e9"/>
+                      <circle cx="402" cy="90" r="1" opacity=".55"/>
+                      <circle cx="112" cy="197" r="1.2" fill="#9cecff"/>
+                    </g>
+                  </svg>
                 </div>
+              </div>
 
-                <div class="project__body">
-                  <div class="project__meta">
-                    <span>01 / 03</span>
-                    <span>2026</span>
-                  </div>
-                  <h3>Meme Museum</h3>
-                  <p class="project__desc">一个收集互联网快乐瞬间的小型线上展览，把那些让人会心一笑的梗，认真地装进画框里。</p>
-                  <div class="project__foot">
-                    <ul class="tags">
-                      <li>概念</li>
-                      <li>网页设计</li>
-                      <li>前端</li>
-                    </ul>
-                    <span class="project__arrow" aria-hidden="true">↗</span>
-                  </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>01 / 05</span>
+                  <span class="project__meta-field">REFLECTIVE OPTICS</span>
                 </div>
-              </a>
+                <h3>离轴反射式光学设计</h3>
+                <p class="project__desc">让光路绕开中心遮挡，在更紧凑的空间里获得干净的成像。关注系统构型、像质与可装调性。</p>
+                <div class="project__foot">
+                  <ul class="tags">
+                    <li>反射系统</li>
+                    <li>光路设计</li>
+                    <li>像质优化</li>
+                  </ul>
+                </div>
+              </div>
             </article>
 
-            <!-- 项目二（示例） -->
-            <article class="project">
-              <a class="project__link" href="#works" data-placeholder="Tab Tab 的项目链接" aria-label="查看项目 Tab Tab（链接占位）">
-                <div class="project__art">
-                  <div class="art art--tabs" aria-hidden="true">
-                    <span class="art__kicker">A LITTLE PLAYGROUND FOR NEW TABS</span>
-
-                    <div class="mini-window mini-window--back">
-                      <div class="mini-window__bar"><i></i><i></i><i></i><span>new tab</span></div>
-                      <div class="mini-window__body">
-                        <span class="mini-window__glyph">?</span>
-                        <span class="mini-window__line"></span>
-                        <span class="mini-window__line mini-window__line--short"></span>
-                      </div>
-                    </div>
-
-                    <div class="mini-window mini-window--front">
-                      <div class="mini-window__bar"><i></i><i></i><i></i><span>tab tab</span></div>
-                      <div class="mini-window__body">
-                        <strong>new tab,<br>new idea.</strong>
-                        <span class="mini-window__line"></span>
-                        <span class="mini-window__line mini-window__line--short"></span>
-                        <span class="mini-window__pill">come in ↗</span>
-                      </div>
-                    </div>
-
-                    <svg class="art-cursor" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                      <path d="M5 3l14 8-6.2 1.7L10 19z" fill="#fdf8ef" stroke="#17150f" stroke-width="1.5" stroke-linejoin="round"/>
-                    </svg>
-                  </div>
+            <!-- 02 -->
+            <article class="project rim">
+              <div class="project__art">
+                <div class="art art--bands" aria-hidden="true">
+                  <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="p2-lens" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#eafcff" stop-opacity=".62"/>
+                        <stop offset=".45" stop-color="#98dfff" stop-opacity=".18"/>
+                        <stop offset="1" stop-color="#c2a4ff" stop-opacity=".32"/>
+                      </linearGradient>
+                      <linearGradient id="p2-beam" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#ffd77a" stop-opacity=".5"/>
+                        <stop offset=".35" stop-color="#ffffff"/>
+                        <stop offset="1" stop-color="#9cecff"/>
+                      </linearGradient>
+                      <linearGradient id="p2-split" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#fdffe7" stop-opacity=".6"/>
+                        <stop offset="1" stop-color="#ffb3e9" stop-opacity=".25"/>
+                      </linearGradient>
+                    </defs>
+                    <g fill="none" stroke-linecap="round">
+                      <path d="M30 130 H420" stroke="#d2e6ff" stroke-opacity=".18" stroke-width="1" stroke-dasharray="2 8"/>
+                      <ellipse cx="134" cy="130" rx="12" ry="62" fill="url(#p2-lens)" stroke="#e6f8ff" stroke-opacity=".75" stroke-width="1.4"/>
+                      <ellipse cx="134" cy="130" rx="5" ry="48" stroke="#ffffff" stroke-opacity=".35" stroke-width=".8"/>
+                      <ellipse cx="184" cy="130" rx="18" ry="72" fill="url(#p2-lens)" stroke="#e6f8ff" stroke-opacity=".8" stroke-width="1.6"/>
+                      <ellipse cx="184" cy="130" rx="8" ry="56" stroke="#ffffff" stroke-opacity=".4" stroke-width=".8"/>
+                      <ellipse cx="236" cy="130" rx="11" ry="56" fill="url(#p2-lens)" stroke="#e6f8ff" stroke-opacity=".75" stroke-width="1.4"/>
+                      <path d="M30 130 H300" stroke="#7ee9ff" stroke-opacity=".14" stroke-width="8"/>
+                      <path d="M30 130 H300" stroke="url(#p2-beam)" stroke-width="2.2"/>
+                      <path d="M298 105 L313 153" stroke="url(#p2-split)" stroke-opacity=".8" stroke-width="12"/>
+                      <path d="M298 105 L313 153" stroke="#ffffff" stroke-opacity=".85" stroke-width="1.2"/>
+                      <path d="M305 133 L432 170" stroke="#63e6ff" stroke-width="2"/>
+                      <path d="M305 133 L435 184" stroke="#7f9dff" stroke-width="2"/>
+                      <path d="M305 133 L434 198" stroke="#b18cff" stroke-width="2"/>
+                      <path d="M305 133 L431 212" stroke="#ff7ad9" stroke-width="2"/>
+                      <path d="M305 133 L427 226" stroke="#ff9a86" stroke-width="2"/>
+                      <path d="M305 133 L421 240" stroke="#ffd77a" stroke-width="2"/>
+                      <path d="M305 133 L435 184" stroke="#7f9dff" stroke-opacity=".1" stroke-width="8"/>
+                      <path d="M303 128 L421 70" stroke="#ff7b70" stroke-width="2.2"/>
+                      <path d="M303 128 L436 82" stroke="#ffbf6e" stroke-width="2.2"/>
+                      <path d="M303 128 L436 82" stroke="#ffbf6e" stroke-opacity=".12" stroke-width="8"/>
+                    </g>
+                    <g>
+                      <circle cx="436" cy="170" r="3" fill="#63e6ff"/>
+                      <circle cx="436" cy="184" r="3" fill="#7f9dff"/>
+                      <circle cx="436" cy="198" r="3" fill="#b18cff"/>
+                      <circle cx="436" cy="212" r="3" fill="#ff7ad9"/>
+                      <circle cx="436" cy="226" r="3" fill="#ff9a86"/>
+                      <circle cx="436" cy="240" r="3" fill="#ffd77a"/>
+                      <circle cx="422" cy="70" r="3" fill="#ff7b70"/>
+                      <circle cx="436" cy="82" r="2.6" fill="#ffbf6e"/>
+                    </g>
+                    <circle cx="60" cy="130" r="14" fill="#9cecff" fill-opacity=".2"/>
+                    <g fill="#ffffff">
+                      <circle cx="78" cy="90" r="1.2" opacity=".7"/>
+                      <circle cx="386" cy="107" r="1.3" opacity=".65"/>
+                      <circle cx="267" cy="60" r="1" opacity=".65"/>
+                      <circle cx="101" cy="204" r="1" opacity=".55"/>
+                      <circle cx="360" cy="42" r="1" opacity=".45"/>
+                    </g>
+                  </svg>
                 </div>
+              </div>
 
-                <div class="project__body">
-                  <div class="project__meta">
-                    <span>02 / 03</span>
-                    <span>2026</span>
-                  </div>
-                  <h3>Tab Tab</h3>
-                  <p class="project__desc">一个只在你打开新标签页时出现的迷你游乐园，每次打开都随机给你一个好心情。</p>
-                  <div class="project__foot">
-                    <ul class="tags">
-                      <li>浏览器扩展</li>
-                      <li>小实验</li>
-                    </ul>
-                    <span class="project__arrow" aria-hidden="true">↗</span>
-                  </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>02 / 05</span>
+                  <span class="project__meta-field">MULTI-BAND DESIGN</span>
                 </div>
-              </a>
+                <h3>可见光-红外光学系统设计</h3>
+                <p class="project__desc">从可见光到红外，让不同波段的光在同一套系统里各司其职，也彼此成全。</p>
+                <div class="project__foot">
+                  <ul class="tags">
+                    <li>宽波段</li>
+                    <li>多光谱</li>
+                    <li>系统设计</li>
+                  </ul>
+                </div>
+              </div>
             </article>
 
-            <!-- 项目三（示例） -->
-            <article class="project">
-              <a class="project__link" href="#works" data-placeholder="Side Notes 的项目链接" aria-label="查看项目 Side Notes（链接占位）">
-                <div class="project__art">
-                  <div class="art art--notes" aria-hidden="true">
-                    <div class="note-sheet">
-                      <span class="note-sheet__kicker">SIDE NOTES — 03</span>
-                      <p>make something<br>just for fun.</p>
-                      <div class="note-sheet__lines"><i></i><i></i><i></i></div>
-                      <div class="note-sheet__foot">
-                        <span>NOTES / IDEAS / STUFF</span>
-                        <span class="note-star">*</span>
-                      </div>
-                    </div>
-                    <span class="art__stamp">WORK IN PROGRESS</span>
-                  </div>
+            <!-- 03 -->
+            <article class="project rim">
+              <div class="project__art">
+                <div class="art art--wavefront" aria-hidden="true">
+                  <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="p3-pupil" cx=".5" cy=".45" r=".65">
+                        <stop offset="0" stop-color="#13245c"/>
+                        <stop offset=".7" stop-color="#0a1235"/>
+                        <stop offset="1" stop-color="#060a1e"/>
+                      </radialGradient>
+                      <linearGradient id="p3-ring" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#9cecff"/>
+                        <stop offset=".5" stop-color="#b18cff"/>
+                        <stop offset="1" stop-color="#ff7ad9"/>
+                      </linearGradient>
+                      <linearGradient id="p3-sensor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#63e6ff" stop-opacity=".35"/>
+                        <stop offset="1" stop-color="#b18cff" stop-opacity=".1"/>
+                      </linearGradient>
+                      <radialGradient id="p3-glow">
+                        <stop offset="0" stop-color="#9cecff" stop-opacity=".45"/>
+                        <stop offset="1" stop-color="#9cecff" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <circle cx="160" cy="128" r="112" fill="url(#p3-glow)" opacity=".5"/>
+                    <circle cx="160" cy="128" r="88" fill="url(#p3-pupil)" stroke="url(#p3-ring)" stroke-width="2"/>
+                    <g fill="none" stroke-linecap="round">
+                      <circle cx="160" cy="128" r="70" stroke="url(#p3-ring)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="2 7"/>
+                      <ellipse cx="163" cy="126" rx="58" ry="61" stroke="#9cecff" stroke-opacity=".45" stroke-width="1.4"/>
+                      <ellipse cx="156" cy="133" rx="44" ry="39" stroke="#ff9de4" stroke-opacity=".45" stroke-width="1.3" transform="rotate(-18 156 133)"/>
+                      <ellipse cx="164" cy="125" rx="29" ry="33" stroke="#ffd77a" stroke-opacity=".5" stroke-width="1.3" transform="rotate(22 164 125)"/>
+                      <circle cx="160" cy="128" r="14" stroke="#ffffff" stroke-opacity=".6" stroke-width="1.2"/>
+                      <path d="M160 40v176M72 128h176" stroke="#d2ebff" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 8"/>
+                      <path d="M160 72l3.6 14.4 14.4 3.6-14.4 3.6-3.6 14.4-3.6-14.4-14.4-3.6 14.4-3.6z" fill="#ffffff" stroke="none"/>
+                    </g>
+                    <g>
+                      <rect x="300" y="76" width="104" height="104" rx="16" fill="#060b20" fill-opacity=".55" stroke="#c8e1ff" stroke-opacity=".28" stroke-width="1.2"/>
+                      <rect x="300" y="76" width="104" height="104" rx="16" fill="url(#p3-sensor)" opacity=".25"/>
+                      <path d="M300 111h104M300 146h104M335 76v104M370 76v104" stroke="#c8e1ff" stroke-opacity=".16" stroke-width="1"/>
+                      <g>
+                        <circle cx="316" cy="96" r="2" fill="#9cecff"/>
+                        <circle cx="352" cy="92" r="1.4" fill="#9cecff" opacity=".6"/>
+                        <circle cx="388" cy="96" r="2.4" fill="#9cecff"/>
+                        <circle cx="328" cy="131" r="1.5" fill="#9cecff" opacity=".7"/>
+                        <circle cx="368" cy="123" r="2.6" fill="#ffb3e9"/>
+                        <circle cx="392" cy="132" r="1.4" fill="#9cecff" opacity=".7"/>
+                        <circle cx="314" cy="161" r="1.7" fill="#9cecff" opacity=".7"/>
+                        <circle cx="348" cy="158" r="1.9" fill="#9cecff"/>
+                        <circle cx="382" cy="166" r="2.3" fill="#ffd77a"/>
+                        <circle cx="361" cy="104" r="1.2" fill="#9cecff" opacity=".5"/>
+                        <circle cx="347" cy="140" r="1.2" fill="#9cecff" opacity=".5"/>
+                      </g>
+                      <path d="M300 205 Q330 192 352 204 T410 198" fill="none" stroke="url(#p3-ring)" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M300 205 Q330 192 352 204 T410 198" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="2 6"/>
+                    </g>
+                    <path d="M254 142c18-8 30-8 44-2" fill="none" stroke="#c8e1ff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="3 6"/>
+                    <g fill="#ffffff" opacity=".6">
+                      <circle cx="62" cy="66" r="1.2"/>
+                      <circle cx="262" cy="62" r="1.1"/>
+                      <circle cx="286" cy="204" r="1.2"/>
+                      <circle cx="54" cy="206" r="1"/>
+                      <circle cx="412" cy="48" r="1.2"/>
+                    </g>
+                  </svg>
                 </div>
+              </div>
 
-                <div class="project__body">
-                  <div class="project__meta">
-                    <span>03 / 03</span>
-                    <span>2026</span>
-                  </div>
-                  <h3>Side Notes</h3>
-                  <p class="project__desc">一本摊开的数字便签本，用来存放那些还没长成完整项目的灵光一现。</p>
-                  <div class="project__foot">
-                    <ul class="tags">
-                      <li>内容实验</li>
-                      <li>视觉设计</li>
-                    </ul>
-                    <span class="project__arrow" aria-hidden="true">↗</span>
-                  </div>
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>03 / 05</span>
+                  <span class="project__meta-field">WAVEFRONT SENSING</span>
                 </div>
-              </a>
+                <h3>波前探测</h3>
+                <p class="project__desc">把看不见的相位起伏读成数据，让成像质量有迹可循，也让每一次校正有据可依。</p>
+                <div class="project__foot">
+                  <ul class="tags">
+                    <li>波前传感</li>
+                    <li>相位测量</li>
+                    <li>成像质量</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 04 -->
+            <article class="project rim">
+              <div class="project__art">
+                <div class="art art--align" aria-hidden="true">
+                  <svg viewBox="0 0 440 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <defs>
+                      <linearGradient id="p4-metal" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0" stop-color="#d2e7ff" stop-opacity=".7"/>
+                        <stop offset=".35" stop-color="#6f8bc4" stop-opacity=".5"/>
+                        <stop offset="1" stop-color="#203564" stop-opacity=".8"/>
+                      </linearGradient>
+                      <linearGradient id="p4-glass" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ecfcff" stop-opacity=".68"/>
+                        <stop offset=".5" stop-color="#96e8ff" stop-opacity=".2"/>
+                        <stop offset="1" stop-color="#c2a4ff" stop-opacity=".38"/>
+                      </linearGradient>
+                      <radialGradient id="p4-focus">
+                        <stop offset="0" stop-color="#ffffff"/>
+                        <stop offset=".3" stop-color="#9cecff" stop-opacity=".9"/>
+                        <stop offset="1" stop-color="#9cecff" stop-opacity="0"/>
+                      </radialGradient>
+                    </defs>
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="50" y="78" width="262" height="104" rx="18" fill="#061020" fill-opacity=".45" stroke="url(#p4-metal)" stroke-width="2"/>
+                      <path d="M54 102H306M54 158H306" stroke="#b8d9ff" stroke-opacity=".18" stroke-width="1"/>
+                      <path d="M50 130H312" stroke="#d2ebff" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 8"/>
+                      <ellipse cx="132" cy="130" rx="12" ry="60" fill="url(#p4-glass)" stroke="#e9fbff" stroke-opacity=".65" stroke-width="1.4"/>
+                      <ellipse cx="186" cy="130" rx="18" ry="69" fill="url(#p4-glass)" stroke="#e9fbff" stroke-opacity=".7" stroke-width="1.6"/>
+                      <ellipse cx="242" cy="130" rx="11" ry="55" fill="url(#p4-glass)" stroke="#e9fbff" stroke-opacity=".65" stroke-width="1.4"/>
+                      <path d="M132 70v-11M132 190v11M186 61v-16M186 199v16M242 75v-14M242 185v14" stroke="#a8d6ff" stroke-opacity=".45" stroke-width="1.2"/>
+                      <path d="M98 68l4-6 4 6M98 192l4 6 4-6M293 68l4-6 4 6M293 192l4 6 4-6" stroke="#ffd77a" stroke-opacity=".8" stroke-width="1.4"/>
+                      <path d="M24 130H352" stroke="#7fe8ff" stroke-opacity=".18" stroke-width="9"/>
+                      <path d="M24 130H352" stroke="#d6fbff" stroke-width="2"/>
+                      <circle cx="374" cy="130" r="26" stroke="url(#p4-glass)" stroke-width="1.5"/>
+                      <path d="M340 130h68M374 96v68" stroke="#bfe9ff" stroke-opacity=".35" stroke-width="1" stroke-dasharray="2 7"/>
+                      <circle cx="374" cy="130" r="46" stroke="#b8e8ff" stroke-opacity=".18" stroke-width="1" stroke-dasharray="1 8"/>
+                    </g>
+                    <circle cx="374" cy="130" r="27" fill="url(#p4-focus)"/>
+                    <path d="M374 114l4.6 13.4L392 132l-13.4 4.6L374 150l-4.6-13.4L356 132l13.4-4.6z" fill="#ffffff"/>
+                    <g fill="#ffffff">
+                      <circle cx="104" cy="104" r="1.2" opacity=".7"/>
+                      <circle cx="275" cy="174" r="1.2" fill="#ffd77a"/>
+                      <circle cx="408" cy="72" r="1" opacity=".6"/>
+                      <circle cx="74" cy="202" r="1.1" fill="#9cecff"/>
+                      <circle cx="386" cy="206" r="1.2" fill="#ff9de4" opacity=".55"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>04 / 05</span>
+                  <span class="project__meta-field">ALIGNMENT &amp; METROLOGY</span>
+                </div>
+                <h3>光学系统装调</h3>
+                <p class="project__desc">让图纸上的每一片镜片在真实世界里各就各位，让误差变得可测、可控，也可被耐心修正。</p>
+                <div class="project__foot">
+                  <ul class="tags">
+                    <li>光机装调</li>
+                    <li>精密测量</li>
+                    <li>误差控制</li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
+            <!-- 05 wide -->
+            <article class="project project--wide rim">
+              <div class="project__art">
+                <div class="art art--aperture" aria-hidden="true">
+                  <svg viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+                    <defs>
+                      <radialGradient id="p5-glow">
+                        <stop offset="0" stop-color="#ffd77a" stop-opacity=".28"/>
+                        <stop offset=".5" stop-color="#9b8cff" stop-opacity=".14"/>
+                        <stop offset="1" stop-color="#63e6ff" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="p5-star">
+                        <stop offset="0" stop-color="#fff9e9"/>
+                        <stop offset=".3" stop-color="#ffe3a2" stop-opacity=".95"/>
+                        <stop offset="1" stop-color="#ffd77a" stop-opacity="0"/>
+                      </radialGradient>
+                      <radialGradient id="p5-center" cx=".35" cy=".3" r=".8">
+                        <stop offset="0" stop-color="#fff7d9"/>
+                        <stop offset=".5" stop-color="#ffda85"/>
+                        <stop offset="1" stop-color="#c88930"/>
+                      </radialGradient>
+                      <linearGradient id="p5-gold" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ffedb2"/>
+                        <stop offset=".5" stop-color="#e5aa4d"/>
+                        <stop offset="1" stop-color="#89571b"/>
+                      </linearGradient>
+                      <linearGradient id="p5-peach" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ffe1cb"/>
+                        <stop offset=".55" stop-color="#f09e80"/>
+                        <stop offset="1" stop-color="#8e5145"/>
+                      </linearGradient>
+                      <linearGradient id="p5-rose" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ffd0ee"/>
+                        <stop offset=".55" stop-color="#dc84c4"/>
+                        <stop offset="1" stop-color="#753d78"/>
+                      </linearGradient>
+                      <linearGradient id="p5-lilac" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#e3d7ff"/>
+                        <stop offset=".55" stop-color="#a389ef"/>
+                        <stop offset="1" stop-color="#514196"/>
+                      </linearGradient>
+                      <linearGradient id="p5-aqua" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#cef8ff"/>
+                        <stop offset=".55" stop-color="#75d2e8"/>
+                        <stop offset="1" stop-color="#2d6a8d"/>
+                      </linearGradient>
+                      <polygon id="p5-hex" points="0,-38 32.9,-19 32.9,19 0,38 -32.9,19 -32.9,-19"/>
+                    </defs>
+
+                    <circle cx="290" cy="198" r="190" fill="url(#p5-glow)"/>
+                    <g fill="none" stroke-linecap="round">
+                      <ellipse cx="318" cy="200" rx="240" ry="152" stroke="#a9c9ff" stroke-opacity=".15" stroke-dasharray="3 11" transform="rotate(-11 318 200)"/>
+                      <ellipse cx="318" cy="200" rx="194" ry="112" stroke="#a9c9ff" stroke-opacity=".1" transform="rotate(14 318 200)"/>
+                      <path d="M74 88 L242 149 L566 232" stroke="#b8efff" stroke-opacity=".2" stroke-width="1.2"/>
+                      <path d="M74 88 L281 198 L566 232" stroke="#b8efff" stroke-opacity=".24" stroke-width="1.2"/>
+                      <path d="M74 88 L317 268 L566 232" stroke="#ffe2a1" stroke-opacity=".2" stroke-width="1.2"/>
+                      <path d="M242 149 L566 232" stroke="#9cecff" stroke-opacity=".5" stroke-width="1.4"/>
+                      <path d="M281 198 L566 232" stroke="#ffd77a" stroke-opacity=".58" stroke-width="1.6"/>
+                      <path d="M317 268 L566 232" stroke="#ffb3e9" stroke-opacity=".45" stroke-width="1.4"/>
+                    </g>
+
+                    <g transform="translate(281 198)">
+                      <g fill="none" stroke="#bcd6ff" stroke-opacity=".15" stroke-width="1.2">
+                        <use href="#p5-hex" transform="translate(-144 0)"/>
+                        <use href="#p5-hex" transform="translate(-108 63)"/>
+                        <use href="#p5-hex" transform="translate(-72 126)"/>
+                        <use href="#p5-hex" transform="translate(0 126)"/>
+                        <use href="#p5-hex" transform="translate(72 126)"/>
+                        <use href="#p5-hex" transform="translate(108 63)"/>
+                        <use href="#p5-hex" transform="translate(144 0)"/>
+                        <use href="#p5-hex" transform="translate(108 -63)"/>
+                        <use href="#p5-hex" transform="translate(72 -126)"/>
+                        <use href="#p5-hex" transform="translate(0 -126)"/>
+                        <use href="#p5-hex" transform="translate(-72 -126)"/>
+                        <use href="#p5-hex" transform="translate(-108 -63)"/>
+                      </g>
+                      <g stroke="#030712" stroke-width="2" stroke-linejoin="round">
+                        <use href="#p5-hex" transform="translate(-72 0)" fill="url(#p5-gold)"/>
+                        <use href="#p5-hex" transform="translate(-36 -63)" fill="url(#p5-peach)"/>
+                        <use href="#p5-hex" transform="translate(36 -63)" fill="url(#p5-aqua)"/>
+                        <use href="#p5-hex" transform="translate(72 0)" fill="url(#p5-lilac)"/>
+                        <use href="#p5-hex" transform="translate(36 63)" fill="url(#p5-rose)"/>
+                        <use href="#p5-hex" transform="translate(-36 63)" fill="url(#p5-gold)"/>
+                        <use href="#p5-hex" fill="url(#p5-center)"/>
+                      </g>
+                    </g>
+
+                    <circle cx="281" cy="198" r="45" fill="url(#p5-star)" opacity=".6"/>
+                    <path d="M281 170l6.2 22.8 22.8 6.2-22.8 6.2-6.2 22.8-6.2-22.8-22.8-6.2 22.8-6.2z" fill="#fffbe8"/>
+                    <circle cx="74" cy="88" r="27" fill="url(#p5-star)"/>
+                    <path d="M74 71l5 13.4 13.4 5-13.4 5-5 13.4-5-13.4-13.4-5 13.4-5z" fill="#fff9e9"/>
+                    <circle cx="566" cy="232" r="38" fill="url(#p5-star)"/>
+                    <path d="M566 211l5.6 16.4 16.4 5.6-16.4 5.6-5.6 16.4-5.6-16.4-16.4-5.6 16.4-5.6z" fill="#fffbe8"/>
+                    <circle cx="566" cy="232" r="58" fill="none" stroke="#ffe6ad" stroke-opacity=".22" stroke-dasharray="2 8"/>
+                    <g fill="#ffffff">
+                      <circle cx="128" cy="52" r="1.3" opacity=".65"/>
+                      <circle cx="388" cy="78" r="1.2" opacity=".6"/>
+                      <circle cx="472" cy="120" r="1.4" opacity=".5"/>
+                      <circle cx="532" cy="322" r="1.2" opacity=".55"/>
+                      <circle cx="184" cy="310" r="1.3" opacity=".55"/>
+                      <circle cx="328" cy="26" r="1" opacity=".5"/>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="project__body">
+                <div class="project__meta">
+                  <span>05 / 05</span>
+                  <span class="project__meta-field">SYNTHETIC APERTURE</span>
+                </div>
+                <h3>拼接口径（合成孔径）</h3>
+                <p class="project__desc">把多个小口径拼成一只更大的眼睛，让来自遥远地方的光，有机会被看得更清楚。</p>
+                <div class="project__foot">
+                  <ul class="tags">
+                    <li>合成孔径</li>
+                    <li>拼接镜面</li>
+                    <li>系统集成</li>
+                  </ul>
+                </div>
+              </div>
             </article>
           </div>
         </section>
@@ -3371,7 +3898,15 @@
              ===================================================== -->
         <section class="section contact" id="contact" aria-labelledby="contact-title">
           <svg class="contact__star" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
-            <path d="M100 18v164M18 100h164M42 42l116 116M158 42 42 158"/>
+            <defs>
+              <linearGradient id="cs-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#9cecff"/>
+                <stop offset=".4" stop-color="#b18cff"/>
+                <stop offset=".7" stop-color="#ff7ad9"/>
+                <stop offset="1" stop-color="#ffd77a"/>
+              </linearGradient>
+            </defs>
+            <path d="M100 18v164M18 100h164M42 42l116 116M158 42 42 158" fill="none" stroke="url(#cs-grad)" stroke-width="14" stroke-linecap="round"/>
           </svg>
 
           <div class="section-head">
@@ -3382,46 +3917,54 @@
 
           <div class="contact__grid">
             <div class="contact__copy">
-              <h2 id="contact-title">来都来了，<br><span class="contact__accent">留句话再走。</span></h2>
-              <p class="contact__text">
-                合作、闲聊、交换一个好笑的想法，<br>
-                或者只是想说声嗨——我的<span class="nowrap">收件箱</span>都开着。
-              </p>
+              <h2 id="contact-title">来都来了，<br><span class="contact__accent">写封信再走。</span></h2>
+              <p class="contact__text">想聊聊光、镜片、装调，或者只是想说声嗨——我的邮箱都开着。</p>
 
               <div class="contact__actions">
-                <a class="btn btn--contact" href="mailto:hello@tangmeme.example" data-placeholder="邮箱地址">
+                <a class="btn btn--contact" href="mailto:1141777615@qq.com?subject=Hello%20TangMeme">
                   给我写封信 <span class="btn__arrow" aria-hidden="true">↗</span>
                 </a>
-                <button class="btn btn--contact-ghost copy-email-btn" type="button" id="copyEmail" data-email="hello@tangmeme.example">
+                <button class="btn btn--contact-ghost copy-email-btn" type="button" id="copyEmail" data-email="1141777615@qq.com">
                   <span id="copyEmailLabel">复制邮箱</span>
                 </button>
               </div>
 
               <p class="contact__email">
                 <span class="contact__email-dot" aria-hidden="true"></span>
-                hello@tangmeme.example
+                1141777615@qq.com
               </p>
             </div>
 
             <div class="contact__side">
-              <p class="contact__side-title">或者，在这些地方找到我</p>
-              <ul class="socials">
-                <li><a href="https://github.com/tangmeme" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
-                <li><a href="#" data-placeholder="即刻主页">即刻 <span aria-hidden="true">↗</span></a></li>
-                <li><a href="#" data-placeholder="小红书主页">小红书 <span aria-hidden="true">↗</span></a></li>
-                <li><a href="mailto:hello@tangmeme.example" data-placeholder="邮箱地址">Email <span aria-hidden="true">↗</span></a></li>
-              </ul>
-              <p class="contact__side-note">“不用想好开场白，hi 就行。”</p>
+              <div class="signal-card rim">
+                <p class="signal-card__label">SIGNAL / 暂时只收邮件</p>
+                <p class="signal-card__quote">我的社交账号暂时被色散进星云了，还没拼回来——先写邮件吧，光会拐弯，我也会。</p>
+                <div class="signal-card__spectrum" aria-hidden="true"></div>
+                <p class="signal-card__foot">LIGHT FINDS A WAY · 2026</p>
+              </div>
             </div>
           </div>
 
           <footer class="site-footer" role="contentinfo">
             <span>© <span id="year">2026</span> TangMeme</span>
-            <span class="site-footer__mid">用好奇心手工搭建 · v1.0</span>
+            <span class="site-footer__mid">用光、好奇心，还有一点点夜晚搭建</span>
             <button class="to-top" type="button" data-goto="home">回到顶部 <span aria-hidden="true">↑</span></button>
           </footer>
         </section>
       </main>
+    </div>
+
+    <!-- 窗口底部状态栏：访客计数 -->
+    <div class="statusbar" role="group" aria-label="访客统计">
+      <div class="statusbar__status">
+        <span class="statusbar__led" aria-hidden="true"></span>
+        <span>LIGHT LINK · READY</span>
+      </div>
+      <div class="statusbar__counter" title="访客统计由不蒜子提供">
+        <span>第 <strong id="busuanzi_site_uv">···</strong> 位追光者</span>
+        <span class="statusbar__sep" aria-hidden="true">·</span>
+        <span class="statusbar__views">共 <strong id="busuanzi_site_pv">···</strong> 次访问</span>
+      </div>
     </div>
 
     <!-- 小提示条 -->
@@ -3429,6 +3972,180 @@
   </div>
 
   <script>
+    /* =========================================================
+       星空画布：外层场景里的星点、闪烁与偶尔的流星
+       ========================================================= */
+    (() => {
+      const canvas = document.getElementById('starfield');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const starColors = ['#ffffff', '#c8f4ff', '#dccfff', '#ffd9f4', '#ffe8b8'];
+      const rand = (min, max) => min + Math.random() * (max - min);
+      let w = 0;
+      let h = 0;
+      let stars = [];
+      let rafId = 0;
+      let running = false;
+      let lastTime = 0;
+      let nextShoot = 0;
+      let shoot = null;
+
+      function makeStars() {
+        const count = Math.max(80, Math.min(230, Math.round((w * h) / 7000)));
+        stars = Array.from({ length: count }, () => {
+          const big = Math.random() < 0.06;
+          return {
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: big ? rand(1.2, 2.0) : rand(0.35, 1.05),
+            color: starColors[Math.floor(Math.random() * starColors.length)],
+            alpha: rand(0.25, 0.85),
+            phase: rand(0, Math.PI * 2),
+            twinkle: rand(0.6, 1.8),
+            dx: rand(-0.002, 0.002),
+            dy: rand(-0.0015, 0.0015),
+            big
+          };
+        });
+      }
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.max(1, Math.floor(w * dpr));
+        canvas.height = Math.max(1, Math.floor(h * dpr));
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeStars();
+        if (motion.matches) draw(0, 0);
+      }
+
+      function draw(time, dt) {
+        ctx.clearRect(0, 0, w, h);
+
+        for (const star of stars) {
+          const x = ((star.x + time * star.dx) % w + w) % w;
+          const y = ((star.y + time * star.dy) % h + h) % h;
+          const twinkle = 0.7 + 0.3 * Math.sin(time * 0.001 * star.twinkle + star.phase);
+          const alpha = Math.max(0, star.alpha * twinkle);
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = star.color;
+          ctx.beginPath();
+          ctx.arc(x, y, star.r, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (star.big) {
+            ctx.globalAlpha = alpha * 0.45;
+            ctx.strokeStyle = star.color;
+            ctx.lineWidth = 0.75;
+            ctx.beginPath();
+            ctx.moveTo(x - star.r * 4, y);
+            ctx.lineTo(x + star.r * 4, y);
+            ctx.moveTo(x, y - star.r * 4);
+            ctx.lineTo(x, y + star.r * 4);
+            ctx.stroke();
+          }
+        }
+
+        if (!motion.matches) {
+          if (!shoot && time > nextShoot) {
+            shoot = {
+              x: rand(w * 0.15, w * 0.8),
+              y: rand(h * 0.05, h * 0.38),
+              vx: rand(0.45, 0.78),
+              vy: rand(0.22, 0.38),
+              age: 0,
+              life: rand(750, 1150)
+            };
+            nextShoot = time + rand(7000, 15000);
+          }
+
+          if (shoot) {
+            shoot.age += dt;
+            shoot.x += shoot.vx * dt;
+            shoot.y += shoot.vy * dt;
+            const fade = Math.max(0, Math.sin(Math.min(1, shoot.age / shoot.life) * Math.PI));
+            const tailX = shoot.x - shoot.vx * 95;
+            const tailY = shoot.y - shoot.vy * 95;
+            const gradient = ctx.createLinearGradient(tailX, tailY, shoot.x, shoot.y);
+            gradient.addColorStop(0, 'rgba(255, 255, 255, 0)');
+            gradient.addColorStop(1, 'rgba(190, 240, 255, 0.85)');
+            ctx.globalAlpha = fade;
+            ctx.strokeStyle = gradient;
+            ctx.lineWidth = 1.6;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(tailX, tailY);
+            ctx.lineTo(shoot.x, shoot.y);
+            ctx.stroke();
+            if (shoot.age > shoot.life) shoot = null;
+          }
+        }
+
+        ctx.globalAlpha = 1;
+      }
+
+      function frame(time) {
+        if (!running) return;
+        const dt = Math.min(50, time - (lastTime || time));
+        lastTime = time;
+        draw(time, dt);
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      function start() {
+        if (running || motion.matches) return;
+        running = true;
+        lastTime = 0;
+        nextShoot = performance.now() + 4500 + Math.random() * 6000;
+        rafId = window.requestAnimationFrame(frame);
+      }
+
+      function stop() {
+        running = false;
+        window.cancelAnimationFrame(rafId);
+        lastTime = 0;
+      }
+
+      window.addEventListener('resize', resize);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stop();
+        } else if (motion.matches) {
+          draw(0, 0);
+        } else {
+          start();
+        }
+      });
+
+      if (typeof motion.addEventListener === 'function') {
+        motion.addEventListener('change', () => {
+          if (motion.matches) {
+            stop();
+            shoot = null;
+            draw(0, 0);
+          } else {
+            start();
+          }
+        });
+      }
+
+      resize();
+      if (motion.matches) {
+        draw(0, 0);
+      } else {
+        start();
+      }
+    })();
+
+    /* =========================================================
+       页面交互
+       ========================================================= */
     (() => {
       const doc = document.documentElement;
       const browser = document.querySelector('.browser');
@@ -3447,18 +4164,17 @@
       const copyEmailLabel = document.getElementById('copyEmailLabel');
       const yearEl = document.getElementById('year');
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const THEME_KEY = 'tm-theme-v2';
 
       const SECTION_INFO = {
-        home: { path: '/home', title: 'TangMeme — 个人主页' },
-        about: { path: '/about', title: 'TangMeme — 关于' },
-        works: { path: '/works', title: 'TangMeme — 作品' },
-        contact: { path: '/contact', title: 'TangMeme — 联系' }
+        home: { path: '/home', title: 'TangMeme · 光学工程师' },
+        about: { path: '/about', title: 'TangMeme · 关于' },
+        works: { path: '/works', title: 'TangMeme · 研究方向' },
+        contact: { path: '/contact', title: 'TangMeme · 联系' }
       };
       const sectionIds = sections.map((section) => section.id).filter((id) => SECTION_INFO[id]);
 
-      /* ---------------------------------------------
-         小提示条
-         --------------------------------------------- */
+      /* 提示条 */
       let toastTimer = 0;
       function showToast(message) {
         window.clearTimeout(toastTimer);
@@ -3469,9 +4185,39 @@
         }, 2800);
       }
 
-      /* ---------------------------------------------
-         尺寸测量：让首屏正好填满窗口
-         --------------------------------------------- */
+      /* 访客计数不可用时的占位符 */
+      const counterIds = ['busuanzi_site_uv', 'busuanzi_site_pv'];
+
+      function sanitizeCounterValue(el) {
+        if (!el) return;
+        const text = el.textContent.trim();
+        if (!/^\d[\d,]*$/.test(text) && text !== '—') {
+          el.textContent = '—';
+        }
+      }
+
+      function fallbackCounter() {
+        counterIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && /^[·.…\-—]+$/.test(el.textContent.trim())) el.textContent = '—';
+        });
+      }
+
+      if ('MutationObserver' in window) {
+        const counterObserver = new MutationObserver(() => {
+          counterIds.forEach((id) => sanitizeCounterValue(document.getElementById(id)));
+        });
+        counterIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) counterObserver.observe(el, { childList: true, characterData: true, subtree: true });
+        });
+      }
+
+      const counterScript = document.getElementById('busuanziScript');
+      if (counterScript) counterScript.addEventListener('error', fallbackCounter);
+      window.setTimeout(fallbackCounter, 5000);
+
+      /* 首屏高度测量 */
       function syncMetrics() {
         const measuredHeader = header.offsetHeight || 72;
         doc.style.setProperty('--header-h', measuredHeader + 'px');
@@ -3487,9 +4233,7 @@
         resizeObserver.observe(header);
       }
 
-      /* ---------------------------------------------
-         页面切换与“浏览器”前进/后退
-         --------------------------------------------- */
+      /* 路由状态与虚拟前进/后退 */
       const historyStack = ['home'];
       let historyIndex = 0;
       let activeSection = 'home';
@@ -3523,9 +4267,7 @@
 
         try {
           window.history.replaceState(null, '', '#' + id);
-        } catch (error) {
-          /* 本地直接打开文件时，某些浏览器可能不允许改地址，不影响页面使用 */
-        }
+        } catch (error) {}
       }
 
       function scrollToSection(id, smooth = true) {
@@ -3579,9 +4321,7 @@
       backBtn.addEventListener('click', () => travel(-1));
       forwardBtn.addEventListener('click', () => travel(1));
 
-      /* ---------------------------------------------
-         滚动时同步导航高亮
-         --------------------------------------------- */
+      /* 滚动状态与导航高亮 */
       let scrollFrame = 0;
 
       function updateOnScroll() {
@@ -3614,9 +4354,7 @@
         });
       }, { passive: true });
 
-      /* ---------------------------------------------
-         点击委托：站内导航 / 占位链接 / 小提示
-         --------------------------------------------- */
+      /* 站内点击：导航与小玩笑 */
       browser.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
@@ -3628,13 +4366,6 @@
           return;
         }
 
-        const placeholderTrigger = target.closest('[data-placeholder]');
-        if (placeholderTrigger) {
-          event.preventDefault();
-          showToast('「' + placeholderTrigger.dataset.placeholder + '」还没填，先占个位。');
-          return;
-        }
-
         const toastTrigger = target.closest('[data-toast]');
         if (toastTrigger) {
           event.preventDefault();
@@ -3642,9 +4373,7 @@
         }
       });
 
-      /* ---------------------------------------------
-         刷新按钮：只负责转一圈和一句提示
-         --------------------------------------------- */
+      /* 刷新按钮 */
       reloadBtn.addEventListener('click', () => {
         if (!reduceMotion.matches) {
           reloadBtn.classList.remove('is-spinning');
@@ -3653,7 +4382,7 @@
         }
 
         window.setTimeout(() => {
-          showToast('刷新完毕——还是熟悉的配方。');
+          showToast('刷新完毕——星图还是同一张。');
         }, 360);
       });
 
@@ -3661,9 +4390,7 @@
         reloadBtn.classList.remove('is-spinning');
       });
 
-      /* ---------------------------------------------
-         收藏按钮
-         --------------------------------------------- */
+      /* 收藏按钮 */
       const BOOKMARK_KEY = 'tm-bookmark';
 
       function paintBookmark(isBookmarked) {
@@ -3685,14 +4412,16 @@
         try {
           localStorage.setItem(BOOKMARK_KEY, nextState ? '1' : '0');
         } catch (error) {}
-        showToast(nextState ? '已收藏这个页面，欢迎常回来看看。' : '已取消收藏。');
+        showToast(nextState ? '已把这片星空加入收藏。' : '已取消收藏。');
       });
 
-      /* ---------------------------------------------
-         深色 / 浅色模式
-         --------------------------------------------- */
+      /* 深浅色主题 */
+      function isDarkTheme() {
+        return doc.dataset.theme !== 'light';
+      }
+
       function syncThemeButton() {
-        const isDark = doc.dataset.theme === 'dark';
+        const isDark = isDarkTheme();
         themeBtn.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
         themeBtn.title = isDark ? '切换到浅色模式' : '切换到深色模式';
         themeBtn.setAttribute('aria-pressed', String(isDark));
@@ -3701,21 +4430,15 @@
       syncThemeButton();
 
       themeBtn.addEventListener('click', () => {
-        const nextTheme = doc.dataset.theme === 'dark' ? 'light' : 'dark';
-        if (nextTheme === 'dark') {
-          doc.dataset.theme = 'dark';
-        } else {
-          delete doc.dataset.theme;
-        }
+        const nextTheme = isDarkTheme() ? 'light' : 'dark';
+        doc.dataset.theme = nextTheme;
         try {
-          localStorage.setItem('tm-theme', nextTheme);
+          localStorage.setItem(THEME_KEY, nextTheme);
         } catch (error) {}
         syncThemeButton();
       });
 
-      /* ---------------------------------------------
-         复制示例邮箱
-         --------------------------------------------- */
+      /* 复制邮箱 */
       async function copyText(text) {
         if (navigator.clipboard && window.isSecureContext) {
           try {
@@ -3746,7 +4469,7 @@
             await copyText(email);
             window.clearTimeout(copyLabelTimer);
             copyEmailLabel.textContent = '已复制 ✓';
-            showToast('示例邮箱已复制，记得在代码里换成你的。');
+            showToast('邮箱已复制——期待你的来信。');
             copyLabelTimer = window.setTimeout(() => {
               copyEmailLabel.textContent = '复制邮箱';
             }, 1800);
@@ -3756,9 +4479,7 @@
         });
       }
 
-      /* ---------------------------------------------
-         初始化
-         --------------------------------------------- */
+      /* 初始化 */
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
@@ -3769,7 +4490,6 @@
       activeSection = '';
       syncHistoryButtons();
 
-      // 先同步一次尺寸，再定位到地址栏里的区块（如果有）
       syncMetrics();
       setActiveSection(initialSection);
       scrollToSection(initialSection, false);
